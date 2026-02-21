@@ -1,0 +1,7 @@
+# EWS Template Hub Constants
+plugin.tx_ewstemplatehub {
+    settings {
+        # The currently active template key (managed via Backend module)
+        activeTemplate =
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "templates": [
+        {
+            "key": "demo-template",
+            "name": "Demo Template",
+            "description": "Ein einfaches Starter-Template mit Header, Content-Bereich und Footer. Perfekt als Ausgangspunkt.",
+            "version": "1.0.0",
+            "author": "EWS",
+            "preview": "EXT:ews_template_hub/Resources/Private/Library/demo-template/preview.png",
+            "tags": ["starter", "minimal", "responsive"]
+        }
+    ]
+}

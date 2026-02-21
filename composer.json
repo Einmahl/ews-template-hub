@@ -1,0 +1,30 @@
+{
+    "name": "ews/ews-template-hub",
+    "description": "TYPO3 Extension to quickly import and activate design templates via a Backend module.",
+    "type": "typo3-cms-extension",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Andreas",
+            "company": "EWS",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "typo3/cms-core": "^13.0",
+        "typo3/cms-backend": "^13.0",
+        "typo3/cms-extbase": "^13.0",
+        "typo3/cms-fluid": "^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ews\\EwsTemplateHub\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "ews_template_hub"
+        }
+    }
+}

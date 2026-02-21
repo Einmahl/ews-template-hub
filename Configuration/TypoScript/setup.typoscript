@@ -1,0 +1,9 @@
+# EWS Template Hub - Dynamic Template Paths
+# These paths are set based on the active template selected in the Backend module.
+# Override these in your site TypoScript if needed.
+
+plugin.tx_ewstemplatehub {
+    settings {
+        activeTemplate =
+    }
+}

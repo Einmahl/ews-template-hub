@@ -1,0 +1,55 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Content">
+    <h1>Template Hub</h1>
+    <p>Wähle ein Template aus und aktiviere es für deine Website.</p>
+
+    <f:if condition="{templates}">
+        <f:then>
+            <div class="card-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                <f:for each="{templates}" as="template">
+                    <div class="card" style="border: 1px solid {f:if(condition: template.active, then: '#28a745', else: '#dee2e6')}; border-radius: 8px; overflow: hidden; background: #fff; {f:if(condition: template.active, then: 'box-shadow: 0 0 0 2px #28a745;', else: '')}">
+                        <f:if condition="{template.preview}">
+                            <div style="height: 180px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                                <img src="{template.preview}" alt="{template.name}" style="max-width: 100%; max-height: 100%; object-fit: cover;" />
+                            </div>
+                        </f:if>
+                        <div style="padding: 1rem;">
+                            <h3 style="margin: 0 0 0.5rem 0;">
+                                {template.name}
+                                <f:if condition="{template.active}">
+                                    <span class="badge badge-success" style="font-size: 0.75rem; background: #28a745; color: #fff; padding: 2px 8px; border-radius: 4px; margin-left: 0.5rem;">Aktiv</span>
+                                </f:if>
+                            </h3>
+                            <p style="color: #6c757d; font-size: 0.9rem; margin: 0 0 1rem 0;">{template.description}</p>
+                            <p style="font-size: 0.8rem; color: #999; margin: 0 0 1rem 0;">Version: {template.version} | Autor: {template.author}</p>
+
+                            <f:if condition="{template.active}">
+                                <f:then>
+                                    <button class="btn btn-success" disabled="disabled">Aktiv</button>
+                                </f:then>
+                                <f:else>
+                                    <f:link.action action="activate" arguments="{templateKey: template.key}" class="btn btn-primary">
+                                        Aktivieren
+                                    </f:link.action>
+                                </f:else>
+                            </f:if>
+                        </div>
+                    </div>
+                </f:for>
+            </div>
+        </f:then>
+        <f:else>
+            <div class="callout callout-warning" style="margin-top: 1.5rem; padding: 1rem; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px;">
+                <p>Keine Templates gefunden. Bitte prüfe die Datei <code>Resources/Private/Library/library.json</code>.</p>
+            </div>
+        </f:else>
+    </f:if>
+</f:section>
+
+</html>
