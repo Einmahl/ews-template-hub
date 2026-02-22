@@ -1,0 +1,7 @@
+tt_content.ewstemplates_quote =< lib.contentElement
+tt_content.ewstemplates_quote {
+    templateName = Quote
+    templateRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Templates/
+    partialRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Partials/
+    layoutRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Layouts/
+}

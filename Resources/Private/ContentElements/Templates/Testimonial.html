@@ -1,0 +1,48 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<div class="ews-testimonial">
+    <f:if condition="{data.header}">
+        <h2 class="ews-testimonial__title">{data.header}</h2>
+    </f:if>
+
+    <div class="ews-testimonial__grid">
+        <f:for each="{items}" as="item">
+            <div class="ews-testimonial__card">
+                <blockquote class="ews-testimonial__quote">
+                    <div class="ews-testimonial__quote-text">
+                        {item.bodytext -> f:format.html()}
+                    </div>
+                </blockquote>
+
+                <div class="ews-testimonial__author">
+                    <f:if condition="{item.images}">
+                        <div class="ews-testimonial__avatar">
+                            <f:for each="{item.images}" as="avatarImage" iteration="imgIter">
+                                <f:if condition="{imgIter.isFirst}">
+                                    <f:image image="{avatarImage}" alt="{item.header}" width="64" height="64" class="ews-testimonial__avatar-img" />
+                                </f:if>
+                            </f:for>
+                        </div>
+                    </f:if>
+
+                    <div class="ews-testimonial__author-info">
+                        <f:if condition="{item.header}">
+                            <cite class="ews-testimonial__name">{item.header}</cite>
+                        </f:if>
+                        <f:if condition="{item.subheader}">
+                            <span class="ews-testimonial__role">{item.subheader}</span>
+                        </f:if>
+                    </div>
+                </div>
+            </div>
+        </f:for>
+    </div>
+</div>
+
+</f:section>
+</html>

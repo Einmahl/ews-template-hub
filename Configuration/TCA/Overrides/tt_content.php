@@ -370,3 +370,413 @@ $GLOBALS['TCA']['tt_content']['types']['ewstemplates_cardgroup'] = [
     ],
 ];
 
+// ---------------------------------------------------------------------------
+// Carousel / Slider
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.carousel',
+        'value' => 'ewstemplates_carousel',
+        'icon' => 'content-carousel-item-textandimage',
+        'group' => 'ews',
+    ]
+);
+
+$carouselColumns = [
+    'tx_ewstemplatehub_carousel_items' => [
+        'label' => $ll . 'field.carousel_items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_ewstemplatehub_carousel_item',
+            'foreign_field' => 'tt_content_uid',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 99,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'useSortable' => true,
+                'enabledControls' => [
+                    'dragdrop' => true,
+                    'new' => true,
+                    'delete' => true,
+                    'hide' => true,
+                    'info' => true,
+                ],
+                'showNewRecordLink' => true,
+                'newRecordLinkTitle' => $ll . 'field.carousel_items.add',
+            ],
+        ],
+    ],
+    'tx_ewstemplatehub_carousel_autoplay' => [
+        'label' => $ll . 'field.carousel_autoplay',
+        'config' => [
+            'type' => 'check',
+            'default' => 1,
+        ],
+    ],
+    'tx_ewstemplatehub_carousel_interval' => [
+        'label' => $ll . 'field.carousel_interval',
+        'config' => [
+            'type' => 'input',
+            'size' => 10,
+            'eval' => 'int',
+            'default' => 5000,
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $carouselColumns);
+
+$GLOBALS['TCA']['tt_content']['palettes']['ewsCarouselSettings'] = [
+    'label' => $ll . 'palette.carousel_settings',
+    'showitem' => 'tx_ewstemplatehub_carousel_autoplay, tx_ewstemplatehub_carousel_interval',
+];
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_carousel'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            --palette--;;ewsCarouselSettings,
+            tx_ewstemplatehub_carousel_items,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Icon Group
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.icongroup',
+        'value' => 'ewstemplates_icongroup',
+        'icon' => 'content-bullets',
+        'group' => 'ews',
+    ]
+);
+
+$iconGroupColumns = [
+    'tx_ewstemplatehub_icon_items' => [
+        'label' => $ll . 'field.icon_items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_ewstemplatehub_icon_item',
+            'foreign_field' => 'tt_content_uid',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 99,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'useSortable' => true,
+                'enabledControls' => [
+                    'dragdrop' => true,
+                    'new' => true,
+                    'delete' => true,
+                    'hide' => true,
+                    'info' => true,
+                ],
+                'showNewRecordLink' => true,
+                'newRecordLinkTitle' => $ll . 'field.icon_items.add',
+            ],
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $iconGroupColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_icongroup'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            tx_ewstemplatehub_columns,
+            tx_ewstemplatehub_icon_items,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Call to Action
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.cta',
+        'value' => 'ewstemplates_cta',
+        'icon' => 'content-special-uploads',
+        'group' => 'ews',
+    ]
+);
+
+$ctaColumns = [
+    'tx_ewstemplatehub_cta_style' => [
+        'label' => $ll . 'field.cta_style',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                ['label' => $ll . 'field.cta_style.standard', 'value' => 'standard'],
+                ['label' => $ll . 'field.cta_style.highlight', 'value' => 'highlight'],
+                ['label' => $ll . 'field.cta_style.banner', 'value' => 'banner'],
+            ],
+            'default' => 'standard',
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $ctaColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_cta'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            subheader;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:subheader_formlabel,
+            bodytext;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:bodytext_formlabel,
+            tx_ewstemplatehub_cta_style,
+        --div--;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:tabs.appearance,
+            header_link;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_link_formlabel,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'bodytext' => [
+            'config' => [
+                'enableRichtext' => true,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Testimonials
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.testimonial',
+        'value' => 'ewstemplates_testimonial',
+        'icon' => 'content-quote',
+        'group' => 'ews',
+    ]
+);
+
+$testimonialColumns = [
+    'tx_ewstemplatehub_testimonial_items' => [
+        'label' => $ll . 'field.testimonial_items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_ewstemplatehub_testimonial_item',
+            'foreign_field' => 'tt_content_uid',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 99,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'useSortable' => true,
+                'enabledControls' => [
+                    'dragdrop' => true,
+                    'new' => true,
+                    'delete' => true,
+                    'hide' => true,
+                    'info' => true,
+                ],
+                'showNewRecordLink' => true,
+                'newRecordLinkTitle' => $ll . 'field.testimonial_items.add',
+            ],
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $testimonialColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_testimonial'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            tx_ewstemplatehub_testimonial_items,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Quote
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.quote',
+        'value' => 'ewstemplates_quote',
+        'icon' => 'content-quote',
+        'group' => 'ews',
+    ]
+);
+
+$quoteColumns = [
+    'tx_ewstemplatehub_quote_style' => [
+        'label' => $ll . 'field.quote_style',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                ['label' => $ll . 'field.quote_style.standard', 'value' => 'standard'],
+                ['label' => $ll . 'field.quote_style.large', 'value' => 'large'],
+                ['label' => $ll . 'field.quote_style.bordered', 'value' => 'bordered'],
+            ],
+            'default' => 'standard',
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $quoteColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_quote'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            bodytext;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:bodytext_formlabel,
+            header;' . $ll . 'field.quote_author,
+            subheader;' . $ll . 'field.quote_source,
+            tx_ewstemplatehub_quote_style,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'bodytext' => [
+            'config' => [
+                'enableRichtext' => true,
+            ],
+        ],
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Social Links
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.sociallinks',
+        'value' => 'ewstemplates_sociallinks',
+        'icon' => 'content-menu-pages',
+        'group' => 'ews',
+    ]
+);
+
+$socialLinksColumns = [
+    'tx_ewstemplatehub_social_items' => [
+        'label' => $ll . 'field.social_items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_ewstemplatehub_social_item',
+            'foreign_field' => 'tt_content_uid',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 99,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'useSortable' => true,
+                'enabledControls' => [
+                    'dragdrop' => true,
+                    'new' => true,
+                    'delete' => true,
+                    'hide' => true,
+                    'info' => true,
+                ],
+                'showNewRecordLink' => true,
+                'newRecordLinkTitle' => $ll . 'field.social_items.add',
+            ],
+        ],
+    ],
+    'tx_ewstemplatehub_social_style' => [
+        'label' => $ll . 'field.social_style',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                ['label' => $ll . 'field.social_style.icon_only', 'value' => 'icon-only'],
+                ['label' => $ll . 'field.social_style.icon_text', 'value' => 'icon-text'],
+                ['label' => $ll . 'field.social_style.text_only', 'value' => 'text-only'],
+            ],
+            'default' => 'icon-text',
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $socialLinksColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_sociallinks'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            tx_ewstemplatehub_social_style,
+            tx_ewstemplatehub_social_items,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+

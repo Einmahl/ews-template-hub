@@ -5,6 +5,21 @@ All notable changes to the EWS Template Hub extension will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-02-22
+
+### Added
+- 6 additional Custom Content Elements (Carousel, Icon Group, CTA, Testimonials, Quote, Social Links)
+  - Carousel/Slider: Alpine.js `ewsCarousel()`, auto-play with configurable interval, prev/next navigation, dot indicators, keyboard navigation, pause on hover, x-transition animations
+  - Icon Group: Responsive grid layout, icon placeholder with `data-icon` attribute, customizable columns
+  - Call to Action: 3 style variants (standard/highlight/banner), dual-button support, gradient background option
+  - Testimonials: IRRE-based items with avatar image, blockquote cards, responsive grid
+  - Quote: Semantic `<figure>`/`<blockquote>`/`<figcaption>` structure, 3 styles (default/bordered/highlighted), citation support
+  - Social Links: 10 platform SVG icons (Facebook, Twitter/X, Instagram, LinkedIn, YouTube, TikTok, GitHub, Xing, Pinterest, WhatsApp), 3 display modes (icons-only/with-text/buttons)
+- Database tables for IRRE child records (carousel_item, icon_item, testimonial_item, social_item)
+- Platform-specific hover colors for social links
+- Extended content-elements.css and content-elements.js for all new elements
+- Extended locallang_ce.xlf with labels for all new CEs
+
 ## [0.3.0] - 2026-02-22
 
 ### Added

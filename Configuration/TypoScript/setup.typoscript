@@ -10,6 +10,12 @@
 @import 'EXT:ews_template_hub/Configuration/ContentElements/Tabs.typoscript'
 @import 'EXT:ews_template_hub/Configuration/ContentElements/Hero.typoscript'
 @import 'EXT:ews_template_hub/Configuration/ContentElements/CardGroup.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Carousel.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/IconGroup.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Cta.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Testimonial.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Quote.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/SocialLinks.typoscript'
 
 # ---------------------------------------------------------------------------
 # Shared Content Element assets (CSS + JavaScript)

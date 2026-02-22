@@ -21,6 +21,24 @@
             <trans-unit id="ctype.cardgroup" resname="ctype.cardgroup">
                 <source>Card Group</source>
             </trans-unit>
+            <trans-unit id="ctype.carousel" resname="ctype.carousel">
+                <source>Carousel / Slider</source>
+            </trans-unit>
+            <trans-unit id="ctype.icongroup" resname="ctype.icongroup">
+                <source>Icon Group</source>
+            </trans-unit>
+            <trans-unit id="ctype.cta" resname="ctype.cta">
+                <source>Call to Action</source>
+            </trans-unit>
+            <trans-unit id="ctype.testimonial" resname="ctype.testimonial">
+                <source>Testimonials</source>
+            </trans-unit>
+            <trans-unit id="ctype.quote" resname="ctype.quote">
+                <source>Quote</source>
+            </trans-unit>
+            <trans-unit id="ctype.sociallinks" resname="ctype.sociallinks">
+                <source>Social Links</source>
+            </trans-unit>
 
             <!-- IRRE table labels -->
             <trans-unit id="tx_ewstemplatehub_accordion_item" resname="tx_ewstemplatehub_accordion_item">
@@ -31,6 +49,18 @@
             </trans-unit>
             <trans-unit id="tx_ewstemplatehub_card_item" resname="tx_ewstemplatehub_card_item">
                 <source>Card Item</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_carousel_item" resname="tx_ewstemplatehub_carousel_item">
+                <source>Carousel Slide</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_icon_item" resname="tx_ewstemplatehub_icon_item">
+                <source>Icon Item</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_testimonial_item" resname="tx_ewstemplatehub_testimonial_item">
+                <source>Testimonial Item</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_social_item" resname="tx_ewstemplatehub_social_item">
+                <source>Social Link</source>
             </trans-unit>
 
             <!-- Common field labels -->
@@ -181,12 +211,132 @@
                 <source>Hero Settings</source>
             </trans-unit>
 
+            <!-- Carousel fields -->
+            <trans-unit id="field.carousel_items" resname="field.carousel_items">
+                <source>Carousel Slides</source>
+            </trans-unit>
+            <trans-unit id="field.carousel_items.add" resname="field.carousel_items.add">
+                <source>Add Slide</source>
+            </trans-unit>
+            <trans-unit id="field.carousel_autoplay" resname="field.carousel_autoplay">
+                <source>Auto-Play</source>
+            </trans-unit>
+            <trans-unit id="field.carousel_interval" resname="field.carousel_interval">
+                <source>Interval (ms)</source>
+            </trans-unit>
+            <trans-unit id="palette.carousel_settings" resname="palette.carousel_settings">
+                <source>Carousel Settings</source>
+            </trans-unit>
+
+            <!-- Icon Group fields -->
+            <trans-unit id="field.icon_items" resname="field.icon_items">
+                <source>Icon Items</source>
+            </trans-unit>
+            <trans-unit id="field.icon_items.add" resname="field.icon_items.add">
+                <source>Add Icon Item</source>
+            </trans-unit>
+            <trans-unit id="field.icon_name" resname="field.icon_name">
+                <source>Icon Name</source>
+            </trans-unit>
+
+            <!-- CTA fields -->
+            <trans-unit id="field.cta_style" resname="field.cta_style">
+                <source>CTA Style</source>
+            </trans-unit>
+            <trans-unit id="field.cta_style.standard" resname="field.cta_style.standard">
+                <source>Standard</source>
+            </trans-unit>
+            <trans-unit id="field.cta_style.highlight" resname="field.cta_style.highlight">
+                <source>Highlight (Gradient)</source>
+            </trans-unit>
+            <trans-unit id="field.cta_style.banner" resname="field.cta_style.banner">
+                <source>Banner</source>
+            </trans-unit>
+
+            <!-- Testimonial fields -->
+            <trans-unit id="field.testimonial_items" resname="field.testimonial_items">
+                <source>Testimonials</source>
+            </trans-unit>
+            <trans-unit id="field.testimonial_items.add" resname="field.testimonial_items.add">
+                <source>Add Testimonial</source>
+            </trans-unit>
+            <trans-unit id="field.testimonial_quote" resname="field.testimonial_quote">
+                <source>Quote Text</source>
+            </trans-unit>
+            <trans-unit id="field.testimonial_name" resname="field.testimonial_name">
+                <source>Person Name</source>
+            </trans-unit>
+            <trans-unit id="field.testimonial_role" resname="field.testimonial_role">
+                <source>Role / Company</source>
+            </trans-unit>
+            <trans-unit id="field.testimonial_avatar" resname="field.testimonial_avatar">
+                <source>Avatar</source>
+            </trans-unit>
+
+            <!-- Quote fields -->
+            <trans-unit id="field.quote_style" resname="field.quote_style">
+                <source>Quote Style</source>
+            </trans-unit>
+            <trans-unit id="field.quote_style.standard" resname="field.quote_style.standard">
+                <source>Standard</source>
+            </trans-unit>
+            <trans-unit id="field.quote_style.large" resname="field.quote_style.large">
+                <source>Large</source>
+            </trans-unit>
+            <trans-unit id="field.quote_style.bordered" resname="field.quote_style.bordered">
+                <source>Bordered</source>
+            </trans-unit>
+            <trans-unit id="field.quote_author" resname="field.quote_author">
+                <source>Author Name</source>
+            </trans-unit>
+            <trans-unit id="field.quote_source" resname="field.quote_source">
+                <source>Source / Context</source>
+            </trans-unit>
+
+            <!-- Social Links fields -->
+            <trans-unit id="field.social_items" resname="field.social_items">
+                <source>Social Links</source>
+            </trans-unit>
+            <trans-unit id="field.social_items.add" resname="field.social_items.add">
+                <source>Add Social Link</source>
+            </trans-unit>
+            <trans-unit id="field.social_platform_name" resname="field.social_platform_name">
+                <source>Display Name</source>
+            </trans-unit>
+            <trans-unit id="field.social_url" resname="field.social_url">
+                <source>URL</source>
+            </trans-unit>
+            <trans-unit id="field.social_platform" resname="field.social_platform">
+                <source>Platform</source>
+            </trans-unit>
+            <trans-unit id="field.social_style" resname="field.social_style">
+                <source>Display Style</source>
+            </trans-unit>
+            <trans-unit id="field.social_style.icon_only" resname="field.social_style.icon_only">
+                <source>Icon Only</source>
+            </trans-unit>
+            <trans-unit id="field.social_style.icon_text" resname="field.social_style.icon_text">
+                <source>Icon + Text</source>
+            </trans-unit>
+            <trans-unit id="field.social_style.text_only" resname="field.social_style.text_only">
+                <source>Text Only</source>
+            </trans-unit>
+
             <!-- Frontend labels -->
             <trans-unit id="hero.cta_default" resname="hero.cta_default">
                 <source>Learn More</source>
             </trans-unit>
             <trans-unit id="card.link_default" resname="card.link_default">
                 <source>Read More</source>
+            </trans-unit>
+            <trans-unit id="carousel.link_default" resname="carousel.link_default">
+                <source>Learn More</source>
+            </trans-unit>
+            <trans-unit id="icongroup.link_default" resname="icongroup.link_default">
+                <source>Learn More</source>
+            </trans-unit>
+            <trans-unit id="cta.link_default" resname="cta.link_default">
+                <source>Get Started</source>
             </trans-unit>
         </body>
     </file>
