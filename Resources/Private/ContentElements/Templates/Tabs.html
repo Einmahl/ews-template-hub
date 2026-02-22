@@ -1,0 +1,49 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<div class="ews-tabs" x-data="ewsTabs()">
+    <f:if condition="{data.header}">
+        <h2 class="ews-tabs__title">{data.header}</h2>
+    </f:if>
+
+    <div class="ews-tabs__nav" role="tablist">
+        <f:for each="{items}" as="item" iteration="iter">
+            <button class="ews-tabs__tab"
+                    type="button"
+                    role="tab"
+                    x-on:click="activeTab = {iter.index}"
+                    x-bind:aria-selected="activeTab === {iter.index}"
+                    x-bind:class="activeTab === {iter.index} ? 'ews-tabs__tab--active' : ''"
+                    x-bind:tabindex="activeTab === {iter.index} ? '0' : '-1'"
+                    aria-controls="tab-panel-{data.uid}-{iter.index}"
+                    id="tab-{data.uid}-{iter.index}">
+                {item.header}
+            </button>
+        </f:for>
+    </div>
+
+    <div class="ews-tabs__panels">
+        <f:for each="{items}" as="item" iteration="iter">
+            <div class="ews-tabs__panel"
+                 id="tab-panel-{data.uid}-{iter.index}"
+                 role="tabpanel"
+                 aria-labelledby="tab-{data.uid}-{iter.index}"
+                 x-show="activeTab === {iter.index}"
+                 x-transition:enter="ews-tabs__transition-enter"
+                 x-transition:enter-start="ews-tabs__transition-enter-start"
+                 x-transition:enter-end="ews-tabs__transition-enter-end"
+                 x-cloak>
+                <div class="ews-tabs__content">
+                    {item.bodytext -> f:format.html()}
+                </div>
+            </div>
+        </f:for>
+    </div>
+</div>
+
+</f:section>
+</html>

@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:variable name="frameBg" value="{data.tx_ewstemplatehub_frame_bg}" />
+<f:variable name="frameWidth" value="{data.tx_ewstemplatehub_frame_width}" />
+<f:variable name="frameSpacing" value="{data.tx_ewstemplatehub_frame_spacing}" />
+<f:variable name="innerClass" value="ews-frame__inner--container" />
+<f:if condition="{frameWidth} == 'full'">
+    <f:variable name="innerClass" value="ews-frame__inner--full" />
+</f:if>
+
+<div class="ews-frame ews-frame--bg-{frameBg} ews-frame--spacing-{frameSpacing}"
+     id="c{data.uid}">
+    <div class="ews-frame__inner {innerClass}">
+        {frameContent -> f:format.raw()}
+    </div>
+</div>
+
+</html>

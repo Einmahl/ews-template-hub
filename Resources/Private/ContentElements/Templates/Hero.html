@@ -1,0 +1,55 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<f:variable name="heroStyle" value="{data.tx_ewstemplatehub_hero_style}" />
+<f:variable name="heroHeight" value="{data.tx_ewstemplatehub_hero_height}" />
+<f:variable name="heroAlignment" value="{data.tx_ewstemplatehub_hero_alignment}" />
+
+<div class="ews-hero ews-hero--style-{heroStyle} ews-hero--height-{heroHeight} ews-hero--align-{heroAlignment}">
+
+    <f:if condition="{heroStyle} == 'image'">
+        <f:then>
+            <f:if condition="{images}">
+                <div class="ews-hero__bg-image">
+                    <f:for each="{images}" as="image" iteration="iter">
+                        <f:if condition="{iter.isFirst}">
+                            <f:image image="{image}" alt="{image.alternative}" class="ews-hero__img" />
+                        </f:if>
+                    </f:for>
+                </div>
+            </f:if>
+            <div class="ews-hero__overlay"></div>
+        </f:then>
+    </f:if>
+
+    <div class="ews-hero__content">
+        <f:if condition="{data.header}">
+            <h1 class="ews-hero__heading">{data.header}</h1>
+        </f:if>
+
+        <f:if condition="{data.subheader}">
+            <p class="ews-hero__subheading">{data.subheader}</p>
+        </f:if>
+
+        <f:if condition="{data.bodytext}">
+            <div class="ews-hero__text">
+                {data.bodytext -> f:format.html()}
+            </div>
+        </f:if>
+
+        <f:if condition="{data.header_link}">
+            <div class="ews-hero__cta">
+                <f:link.typolink parameter="{data.header_link}" class="ews-hero__button">
+                    <f:translate key="LLL:EXT:ews_template_hub/Resources/Private/Language/locallang_ce.xlf:hero.cta_default" default="Learn More" />
+                </f:link.typolink>
+            </div>
+        </f:if>
+    </div>
+</div>
+
+</f:section>
+</html>

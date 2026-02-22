@@ -1,0 +1,48 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<div class="ews-accordion" x-data="ewsAccordion()">
+    <f:if condition="{data.header}">
+        <h2 class="ews-accordion__title">{data.header}</h2>
+    </f:if>
+
+    <f:for each="{items}" as="item" iteration="iter">
+        <div class="ews-accordion__item">
+            <button class="ews-accordion__header"
+                    type="button"
+                    x-on:click="toggle({iter.index})"
+                    x-bind:aria-expanded="open === {iter.index}"
+                    aria-controls="accordion-panel-{data.uid}-{iter.index}"
+                    x-bind:class="open === {iter.index} ? 'ews-accordion__header--active' : ''">
+                <span class="ews-accordion__header-text">{item.header}</span>
+                <span class="ews-accordion__icon" aria-hidden="true">
+                    <svg x-bind:class="open === {iter.index} ? 'ews-accordion__icon--open' : ''" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+            </button>
+            <div class="ews-accordion__panel"
+                 id="accordion-panel-{data.uid}-{iter.index}"
+                 role="region"
+                 x-show="open === {iter.index}"
+                 x-transition:enter="ews-accordion__transition-enter"
+                 x-transition:enter-start="ews-accordion__transition-enter-start"
+                 x-transition:enter-end="ews-accordion__transition-enter-end"
+                 x-transition:leave="ews-accordion__transition-leave"
+                 x-transition:leave-start="ews-accordion__transition-leave-start"
+                 x-transition:leave-end="ews-accordion__transition-leave-end"
+                 x-cloak>
+                <div class="ews-accordion__content">
+                    {item.bodytext -> f:format.html()}
+                </div>
+            </div>
+        </div>
+    </f:for>
+</div>
+
+</f:section>
+</html>

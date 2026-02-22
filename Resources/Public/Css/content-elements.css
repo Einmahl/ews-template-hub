@@ -1,0 +1,647 @@
+/* ==========================================================================
+   EWS Template Hub - Content Elements
+   Framework-agnostic styles using CSS custom properties (--ews-*)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties - Defaults (override via template or site config)
+   -------------------------------------------------------------------------- */
+:root {
+    /* Colors */
+    --ews-color-primary: #2563eb;
+    --ews-color-primary-dark: #1d4ed8;
+    --ews-color-accent: #7c3aed;
+    --ews-color-accent-dark: #6d28d9;
+    --ews-color-text: #1f2937;
+    --ews-color-text-light: #6b7280;
+    --ews-color-text-inverse: #ffffff;
+    --ews-color-bg: #ffffff;
+    --ews-color-bg-light: #f3f4f6;
+    --ews-color-bg-dark: #111827;
+    --ews-color-border: #e5e7eb;
+
+    /* Spacing */
+    --ews-spacing-none: 0;
+    --ews-spacing-small: 1.5rem;
+    --ews-spacing-medium: 3rem;
+    --ews-spacing-large: 5rem;
+
+    /* Container */
+    --ews-container-max-width: 1200px;
+    --ews-container-padding: 1rem;
+
+    /* Border radius */
+    --ews-radius: 0.5rem;
+    --ews-radius-lg: 0.75rem;
+
+    /* Transitions */
+    --ews-transition-speed: 200ms;
+    --ews-transition-ease: ease-in-out;
+
+    /* Typography */
+    --ews-font-family: inherit;
+    --ews-line-height: 1.6;
+
+    /* Hero */
+    --ews-hero-height-small: 40vh;
+    --ews-hero-height-medium: 60vh;
+    --ews-hero-height-large: 85vh;
+    --ews-hero-gradient-from: var(--ews-color-primary);
+    --ews-hero-gradient-to: var(--ews-color-accent);
+    --ews-hero-overlay-opacity: 0.5;
+
+    /* Cards */
+    --ews-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --ews-card-shadow-hover: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* --------------------------------------------------------------------------
+   Alpine.js cloak
+   -------------------------------------------------------------------------- */
+[x-cloak] {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Frame / Wrapper
+   ========================================================================== */
+.ews-frame {
+    position: relative;
+    font-family: var(--ews-font-family);
+    line-height: var(--ews-line-height);
+    color: var(--ews-color-text);
+}
+
+/* Background variants */
+.ews-frame--bg-none {
+    background-color: transparent;
+}
+
+.ews-frame--bg-light {
+    background-color: var(--ews-color-bg-light);
+}
+
+.ews-frame--bg-dark {
+    background-color: var(--ews-color-bg-dark);
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-primary {
+    background-color: var(--ews-color-primary);
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-accent {
+    background-color: var(--ews-color-accent);
+    color: var(--ews-color-text-inverse);
+}
+
+/* Spacing */
+.ews-frame--spacing-none {
+    padding-top: var(--ews-spacing-none);
+    padding-bottom: var(--ews-spacing-none);
+}
+
+.ews-frame--spacing-small {
+    padding-top: var(--ews-spacing-small);
+    padding-bottom: var(--ews-spacing-small);
+}
+
+.ews-frame--spacing-medium {
+    padding-top: var(--ews-spacing-medium);
+    padding-bottom: var(--ews-spacing-medium);
+}
+
+.ews-frame--spacing-large {
+    padding-top: var(--ews-spacing-large);
+    padding-bottom: var(--ews-spacing-large);
+}
+
+/* Inner container */
+.ews-frame__inner--container {
+    max-width: var(--ews-container-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--ews-container-padding);
+    padding-right: var(--ews-container-padding);
+}
+
+.ews-frame__inner--full {
+    width: 100%;
+}
+
+/* ==========================================================================
+   Accordion
+   ========================================================================== */
+.ews-accordion {
+    width: 100%;
+}
+
+.ews-accordion__title {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.ews-accordion__item {
+    border-bottom: 1px solid var(--ews-color-border);
+}
+
+.ews-accordion__item:first-of-type {
+    border-top: 1px solid var(--ews-color-border);
+}
+
+.ews-accordion__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1rem 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: inherit;
+    text-align: left;
+    transition: color var(--ews-transition-speed) var(--ews-transition-ease);
+    font-family: inherit;
+}
+
+.ews-accordion__header:hover,
+.ews-accordion__header:focus-visible {
+    color: var(--ews-color-primary);
+}
+
+.ews-accordion__header:focus-visible {
+    outline: 2px solid var(--ews-color-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+.ews-accordion__header--active {
+    color: var(--ews-color-primary);
+}
+
+.ews-accordion__header-text {
+    flex: 1;
+    margin-right: 1rem;
+}
+
+.ews-accordion__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.ews-accordion__icon svg {
+    transition: transform var(--ews-transition-speed) var(--ews-transition-ease);
+}
+
+.ews-accordion__icon--open {
+    transform: rotate(180deg);
+}
+
+.ews-accordion__panel {
+    overflow: hidden;
+}
+
+.ews-accordion__content {
+    padding: 0 0.5rem 1.25rem;
+}
+
+/* Accordion transitions */
+.ews-accordion__transition-enter {
+    transition: opacity var(--ews-transition-speed) var(--ews-transition-ease),
+                max-height var(--ews-transition-speed) var(--ews-transition-ease);
+}
+
+.ews-accordion__transition-enter-start {
+    opacity: 0;
+}
+
+.ews-accordion__transition-enter-end {
+    opacity: 1;
+}
+
+.ews-accordion__transition-leave {
+    transition: opacity 150ms var(--ews-transition-ease);
+}
+
+.ews-accordion__transition-leave-start {
+    opacity: 1;
+}
+
+.ews-accordion__transition-leave-end {
+    opacity: 0;
+}
+
+/* ==========================================================================
+   Tabs
+   ========================================================================== */
+.ews-tabs {
+    width: 100%;
+}
+
+.ews-tabs__title {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.ews-tabs__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 2px solid var(--ews-color-border);
+    margin-bottom: 0;
+}
+
+.ews-tabs__tab {
+    padding: 0.75rem 1.25rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ews-color-text-light);
+    transition: color var(--ews-transition-speed) var(--ews-transition-ease),
+                border-color var(--ews-transition-speed) var(--ews-transition-ease);
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.ews-tabs__tab:hover,
+.ews-tabs__tab:focus-visible {
+    color: var(--ews-color-primary);
+}
+
+.ews-tabs__tab:focus-visible {
+    outline: 2px solid var(--ews-color-primary);
+    outline-offset: -2px;
+    border-radius: 2px 2px 0 0;
+}
+
+.ews-tabs__tab--active {
+    color: var(--ews-color-primary);
+    border-bottom-color: var(--ews-color-primary);
+    font-weight: 600;
+}
+
+.ews-tabs__panels {
+    padding-top: 1.5rem;
+}
+
+.ews-tabs__content {
+    min-height: 2rem;
+}
+
+/* Tab transitions */
+.ews-tabs__transition-enter {
+    transition: opacity var(--ews-transition-speed) var(--ews-transition-ease);
+}
+
+.ews-tabs__transition-enter-start {
+    opacity: 0;
+}
+
+.ews-tabs__transition-enter-end {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.ews-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Height variants */
+.ews-hero--height-small {
+    min-height: var(--ews-hero-height-small);
+}
+
+.ews-hero--height-medium {
+    min-height: var(--ews-hero-height-medium);
+}
+
+.ews-hero--height-large {
+    min-height: var(--ews-hero-height-large);
+}
+
+/* Style variants */
+.ews-hero--style-color {
+    background-color: var(--ews-color-primary);
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-hero--style-gradient {
+    background: linear-gradient(135deg, var(--ews-hero-gradient-from), var(--ews-hero-gradient-to));
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-hero--style-image {
+    color: var(--ews-color-text-inverse);
+}
+
+/* Background image */
+.ews-hero__bg-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.ews-hero__bg-image img,
+.ews-hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ews-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, var(--ews-hero-overlay-opacity));
+    z-index: 1;
+}
+
+/* Content */
+.ews-hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: var(--ews-container-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding: var(--ews-spacing-medium) var(--ews-container-padding);
+    width: 100%;
+}
+
+/* Alignment variants */
+.ews-hero--align-left .ews-hero__content {
+    text-align: left;
+}
+
+.ews-hero--align-center .ews-hero__content {
+    text-align: center;
+}
+
+.ews-hero--align-right .ews-hero__content {
+    text-align: right;
+}
+
+.ews-hero__heading {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.ews-hero__subheading {
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+}
+
+.ews-hero__text {
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+    opacity: 0.85;
+    max-width: 40rem;
+}
+
+.ews-hero--align-center .ews-hero__text {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ews-hero--align-right .ews-hero__text {
+    margin-left: auto;
+}
+
+.ews-hero__cta {
+    margin-top: 1rem;
+}
+
+.ews-hero__button {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    background-color: var(--ews-color-bg);
+    color: var(--ews-color-primary);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    border-radius: var(--ews-radius);
+    text-decoration: none;
+    transition: transform var(--ews-transition-speed) var(--ews-transition-ease),
+                box-shadow var(--ews-transition-speed) var(--ews-transition-ease);
+}
+
+.ews-hero__button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ews-hero__button:focus-visible {
+    outline: 2px solid var(--ews-color-bg);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Card Group
+   ========================================================================== */
+.ews-card-group {
+    width: 100%;
+}
+
+.ews-card-group__title {
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.ews-card-group__grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.ews-card-group--cols-2 .ews-card-group__grid {
+    grid-template-columns: repeat(1, 1fr);
+}
+
+.ews-card-group--cols-3 .ews-card-group__grid {
+    grid-template-columns: repeat(1, 1fr);
+}
+
+.ews-card-group--cols-4 .ews-card-group__grid {
+    grid-template-columns: repeat(1, 1fr);
+}
+
+/* Responsive grid breakpoints */
+@media (min-width: 640px) {
+    .ews-card-group--cols-2 .ews-card-group__grid,
+    .ews-card-group--cols-3 .ews-card-group__grid,
+    .ews-card-group--cols-4 .ews-card-group__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .ews-card-group--cols-3 .ews-card-group__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ews-card-group--cols-4 .ews-card-group__grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Card */
+.ews-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--ews-color-bg);
+    border-radius: var(--ews-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--ews-card-shadow);
+    transition: box-shadow var(--ews-transition-speed) var(--ews-transition-ease),
+                transform var(--ews-transition-speed) var(--ews-transition-ease);
+}
+
+.ews-card:hover {
+    box-shadow: var(--ews-card-shadow-hover);
+    transform: translateY(-2px);
+}
+
+.ews-card__image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+}
+
+.ews-card__image img,
+.ews-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 300ms var(--ews-transition-ease);
+}
+
+.ews-card:hover .ews-card__image img,
+.ews-card:hover .ews-card__img {
+    transform: scale(1.03);
+}
+
+.ews-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.25rem;
+}
+
+.ews-card__heading {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+}
+
+.ews-card__text {
+    flex: 1;
+    margin-bottom: 1rem;
+    color: var(--ews-color-text-light);
+    font-size: 0.9375rem;
+}
+
+.ews-card__link {
+    margin-top: auto;
+}
+
+.ews-card__button {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background-color: var(--ews-color-primary);
+    color: var(--ews-color-text-inverse);
+    font-weight: 500;
+    font-size: 0.875rem;
+    border-radius: var(--ews-radius);
+    text-decoration: none;
+    transition: background-color var(--ews-transition-speed) var(--ews-transition-ease);
+}
+
+.ews-card__button:hover {
+    background-color: var(--ews-color-primary-dark);
+}
+
+.ews-card__button:focus-visible {
+    outline: 2px solid var(--ews-color-primary);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Dark frame overrides for card group
+   ========================================================================== */
+.ews-frame--bg-dark .ews-card {
+    background-color: #1f2937;
+}
+
+.ews-frame--bg-dark .ews-card__heading {
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-dark .ews-card__text {
+    color: #9ca3af;
+}
+
+.ews-frame--bg-dark .ews-accordion__header {
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-dark .ews-accordion__item {
+    border-color: #374151;
+}
+
+.ews-frame--bg-dark .ews-tabs__tab {
+    color: #9ca3af;
+}
+
+.ews-frame--bg-dark .ews-tabs__nav {
+    border-color: #374151;
+}
+
+/* ==========================================================================
+   Print styles
+   ========================================================================== */
+@media print {
+    .ews-accordion__panel {
+        display: block !important;
+        opacity: 1 !important;
+    }
+
+    .ews-tabs__panel {
+        display: block !important;
+        opacity: 1 !important;
+    }
+
+    .ews-hero {
+        min-height: auto !important;
+        color: var(--ews-color-text) !important;
+        background: none !important;
+    }
+
+    .ews-hero__overlay,
+    .ews-hero__bg-image {
+        display: none !important;
+    }
+
+    .ews-card {
+        box-shadow: none !important;
+        border: 1px solid var(--ews-color-border);
+        break-inside: avoid;
+    }
+}

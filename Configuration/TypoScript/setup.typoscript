@@ -2,3 +2,26 @@
 # The active template's setup.typoscript (loaded via ext_localconf.php) defines the PAGE object.
 # This file provides shared configuration only - do NOT declare page = PAGE here,
 # as it would override the template-specific PAGE object.
+
+# ---------------------------------------------------------------------------
+# Content Element rendering definitions
+# ---------------------------------------------------------------------------
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Accordion.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Tabs.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Hero.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/CardGroup.typoscript'
+
+# ---------------------------------------------------------------------------
+# Shared Content Element assets (CSS + JavaScript)
+# These are appended to whatever the active template already includes.
+# ---------------------------------------------------------------------------
+page.includeCSS {
+    ewsContentElements = EXT:ews_template_hub/Resources/Public/Css/content-elements.css
+}
+
+page.includeJSFooter {
+    ewsAlpine = EXT:ews_template_hub/Resources/Public/JavaScript/alpine.min.js
+    ewsAlpine.defer = 1
+    ewsContentElements = EXT:ews_template_hub/Resources/Public/JavaScript/content-elements.js
+    ewsContentElements.defer = 1
+}

@@ -5,6 +5,26 @@ All notable changes to the EWS Template Hub extension will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-02-22
+
+### Added
+- 4 Custom Content Elements (Accordion, Tabs, Hero Section, Card Group)
+  - Accordion: IRRE-based items, Alpine.js toggle, ARIA attributes, smooth transitions
+  - Tabs: IRRE-based items, Alpine.js tab switching, ARIA roles (tablist, tab, tabpanel)
+  - Hero Section: 3 styles (color/gradient/image), 3 heights, 3 alignments, overlay, CTA button
+  - Card Group: IRRE-based cards with image, configurable columns (2/3/4), responsive CSS grid
+- Frame/Wrapper system for all Content Elements
+  - Background variants (none/light/dark/primary/accent)
+  - Width variants (container/full-width)
+  - Spacing variants (none/small/medium/large)
+- Alpine.js integration (local bundle, 44KB) for interactive components
+- Framework-agnostic content-elements.css using `--ews-*` CSS custom properties
+- Database tables for IRRE child records (accordion_item, tab_item, card_item)
+- TCA registration with CType group "EWS Template Hub" in New Content Element wizard
+- XLF language file (locallang_ce.xlf) with 55 translation units
+- Print styles (expand all collapsed content, remove decorative backgrounds)
+- Dark frame overrides for cards, accordions, and tabs
+
 ## [0.2.0] - 2026-02-22
 
 ### Added
