@@ -1,0 +1,53 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<f:variable name="columns" value="{data.tx_ewstemplatehub_columns}" />
+
+<div class="ews-card-group ews-card-group--cols-{columns}">
+    <f:if condition="{data.header}">
+        <h2 class="ews-card-group__title">{data.header}</h2>
+    </f:if>
+
+    <div class="ews-card-group__grid">
+        <f:for each="{items}" as="item">
+            <div class="ews-card">
+                <f:if condition="{item.images}">
+                    <div class="ews-card__image">
+                        <f:for each="{item.images}" as="cardImage" iteration="imgIter">
+                            <f:if condition="{imgIter.isFirst}">
+                                <f:image image="{cardImage}" alt="{cardImage.alternative}" class="ews-card__img" />
+                            </f:if>
+                        </f:for>
+                    </div>
+                </f:if>
+
+                <div class="ews-card__body">
+                    <f:if condition="{item.header}">
+                        <h3 class="ews-card__heading">{item.header}</h3>
+                    </f:if>
+
+                    <f:if condition="{item.bodytext}">
+                        <div class="ews-card__text">
+                            {item.bodytext -> f:format.html()}
+                        </div>
+                    </f:if>
+
+                    <f:if condition="{item.header_link}">
+                        <div class="ews-card__link">
+                            <f:link.typolink parameter="{item.header_link}" class="ews-card__button">
+                                <f:translate key="LLL:EXT:ews_template_hub/Resources/Private/Language/locallang_ce.xlf:card.link_default" default="Read More" />
+                            </f:link.typolink>
+                        </div>
+                    </f:if>
+                </div>
+            </div>
+        </f:for>
+    </div>
+</div>
+
+</f:section>
+</html>

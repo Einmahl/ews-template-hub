@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-02-22T00:00:00Z" product-name="ews_template_hub">
+        <header/>
+        <body>
+            <!-- CType group -->
+            <trans-unit id="ctype.group.ews" resname="ctype.group.ews">
+                <source>EWS Template Hub</source>
+            </trans-unit>
+
+            <!-- CType labels -->
+            <trans-unit id="ctype.accordion" resname="ctype.accordion">
+                <source>Accordion</source>
+            </trans-unit>
+            <trans-unit id="ctype.tabs" resname="ctype.tabs">
+                <source>Tabs</source>
+            </trans-unit>
+            <trans-unit id="ctype.hero" resname="ctype.hero">
+                <source>Hero Section</source>
+            </trans-unit>
+            <trans-unit id="ctype.cardgroup" resname="ctype.cardgroup">
+                <source>Card Group</source>
+            </trans-unit>
+
+            <!-- IRRE table labels -->
+            <trans-unit id="tx_ewstemplatehub_accordion_item" resname="tx_ewstemplatehub_accordion_item">
+                <source>Accordion Item</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_tab_item" resname="tx_ewstemplatehub_tab_item">
+                <source>Tab Item</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_card_item" resname="tx_ewstemplatehub_card_item">
+                <source>Card Item</source>
+            </trans-unit>
+
+            <!-- Common field labels -->
+            <trans-unit id="field.header" resname="field.header">
+                <source>Title</source>
+            </trans-unit>
+            <trans-unit id="field.bodytext" resname="field.bodytext">
+                <source>Content</source>
+            </trans-unit>
+            <trans-unit id="field.image" resname="field.image">
+                <source>Image</source>
+            </trans-unit>
+            <trans-unit id="field.link" resname="field.link">
+                <source>Link</source>
+            </trans-unit>
+
+            <!-- Accordion fields -->
+            <trans-unit id="field.accordion_items" resname="field.accordion_items">
+                <source>Accordion Items</source>
+            </trans-unit>
+            <trans-unit id="field.accordion_items.add" resname="field.accordion_items.add">
+                <source>Add Accordion Item</source>
+            </trans-unit>
+
+            <!-- Tab fields -->
+            <trans-unit id="field.tab_items" resname="field.tab_items">
+                <source>Tab Items</source>
+            </trans-unit>
+            <trans-unit id="field.tab_items.add" resname="field.tab_items.add">
+                <source>Add Tab Item</source>
+            </trans-unit>
+
+            <!-- Hero fields -->
+            <trans-unit id="field.hero_style" resname="field.hero_style">
+                <source>Hero Style</source>
+            </trans-unit>
+            <trans-unit id="field.hero_style.color" resname="field.hero_style.color">
+                <source>Solid Color</source>
+            </trans-unit>
+            <trans-unit id="field.hero_style.gradient" resname="field.hero_style.gradient">
+                <source>Gradient</source>
+            </trans-unit>
+            <trans-unit id="field.hero_style.image" resname="field.hero_style.image">
+                <source>Background Image</source>
+            </trans-unit>
+
+            <trans-unit id="field.hero_height" resname="field.hero_height">
+                <source>Hero Height</source>
+            </trans-unit>
+            <trans-unit id="field.hero_height.small" resname="field.hero_height.small">
+                <source>Small</source>
+            </trans-unit>
+            <trans-unit id="field.hero_height.medium" resname="field.hero_height.medium">
+                <source>Medium</source>
+            </trans-unit>
+            <trans-unit id="field.hero_height.large" resname="field.hero_height.large">
+                <source>Large</source>
+            </trans-unit>
+
+            <trans-unit id="field.hero_alignment" resname="field.hero_alignment">
+                <source>Content Alignment</source>
+            </trans-unit>
+            <trans-unit id="field.hero_alignment.left" resname="field.hero_alignment.left">
+                <source>Left</source>
+            </trans-unit>
+            <trans-unit id="field.hero_alignment.center" resname="field.hero_alignment.center">
+                <source>Center</source>
+            </trans-unit>
+            <trans-unit id="field.hero_alignment.right" resname="field.hero_alignment.right">
+                <source>Right</source>
+            </trans-unit>
+
+            <!-- Card Group fields -->
+            <trans-unit id="field.card_items" resname="field.card_items">
+                <source>Cards</source>
+            </trans-unit>
+            <trans-unit id="field.card_items.add" resname="field.card_items.add">
+                <source>Add Card</source>
+            </trans-unit>
+            <trans-unit id="field.columns" resname="field.columns">
+                <source>Columns</source>
+            </trans-unit>
+            <trans-unit id="field.columns.2" resname="field.columns.2">
+                <source>2 Columns</source>
+            </trans-unit>
+            <trans-unit id="field.columns.3" resname="field.columns.3">
+                <source>3 Columns</source>
+            </trans-unit>
+            <trans-unit id="field.columns.4" resname="field.columns.4">
+                <source>4 Columns</source>
+            </trans-unit>
+
+            <!-- Frame / Wrapper fields -->
+            <trans-unit id="tab.frame" resname="tab.frame">
+                <source>Frame &amp; Wrapper</source>
+            </trans-unit>
+            <trans-unit id="palette.frame" resname="palette.frame">
+                <source>Frame Settings</source>
+            </trans-unit>
+
+            <trans-unit id="field.frame_bg" resname="field.frame_bg">
+                <source>Background</source>
+            </trans-unit>
+            <trans-unit id="field.frame_bg.none" resname="field.frame_bg.none">
+                <source>None</source>
+            </trans-unit>
+            <trans-unit id="field.frame_bg.light" resname="field.frame_bg.light">
+                <source>Light</source>
+            </trans-unit>
+            <trans-unit id="field.frame_bg.dark" resname="field.frame_bg.dark">
+                <source>Dark</source>
+            </trans-unit>
+            <trans-unit id="field.frame_bg.primary" resname="field.frame_bg.primary">
+                <source>Primary</source>
+            </trans-unit>
+            <trans-unit id="field.frame_bg.accent" resname="field.frame_bg.accent">
+                <source>Accent</source>
+            </trans-unit>
+
+            <trans-unit id="field.frame_width" resname="field.frame_width">
+                <source>Width</source>
+            </trans-unit>
+            <trans-unit id="field.frame_width.container" resname="field.frame_width.container">
+                <source>Container</source>
+            </trans-unit>
+            <trans-unit id="field.frame_width.full" resname="field.frame_width.full">
+                <source>Full Width</source>
+            </trans-unit>
+
+            <trans-unit id="field.frame_spacing" resname="field.frame_spacing">
+                <source>Spacing</source>
+            </trans-unit>
+            <trans-unit id="field.frame_spacing.none" resname="field.frame_spacing.none">
+                <source>None</source>
+            </trans-unit>
+            <trans-unit id="field.frame_spacing.small" resname="field.frame_spacing.small">
+                <source>Small</source>
+            </trans-unit>
+            <trans-unit id="field.frame_spacing.medium" resname="field.frame_spacing.medium">
+                <source>Medium</source>
+            </trans-unit>
+            <trans-unit id="field.frame_spacing.large" resname="field.frame_spacing.large">
+                <source>Large</source>
+            </trans-unit>
+
+            <!-- Hero palette -->
+            <trans-unit id="palette.hero_settings" resname="palette.hero_settings">
+                <source>Hero Settings</source>
+            </trans-unit>
+
+            <!-- Frontend labels -->
+            <trans-unit id="hero.cta_default" resname="hero.cta_default">
+                <source>Learn More</source>
+            </trans-unit>
+            <trans-unit id="card.link_default" resname="card.link_default">
+                <source>Read More</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>
