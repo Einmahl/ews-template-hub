@@ -165,4 +165,66 @@ document.addEventListener('alpine:init', function () {
         };
     });
 
+    /**
+     * Counter / Stats component
+     * Animates numbers counting up from 0 to the target value when the
+     * element scrolls into view using IntersectionObserver.
+     *
+     * Configuration is read from a data-* attribute on the root element:
+     *   data-target="1500" - The numeric value to count up to
+     */
+    Alpine.data('ewsCounter', function () {
+        return {
+            /** @type {boolean} Whether the count-up animation has started */
+            started: false,
+
+            /** @type {number} The current displayed value */
+            currentValue: 0,
+
+            /** @type {number} The target value to count up to */
+            targetValue: 0,
+
+            /**
+             * Initialise the component - read the target from data attributes
+             * and set up an IntersectionObserver to trigger the animation.
+             */
+            init: function () {
+                this.targetValue = parseInt(this.$el.dataset.target, 10) || 0;
+
+                var self = this;
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting && !self.started) {
+                            self.started = true;
+                            self.countUp();
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                observer.observe(this.$el);
+            },
+
+            /**
+             * Animate the counter from 0 to the target value over 2 seconds.
+             */
+            countUp: function () {
+                var self = this;
+                var duration = 2000;
+                var steps = 60;
+                var increment = this.targetValue / steps;
+                var current = 0;
+
+                var timer = setInterval(function () {
+                    current += increment;
+                    if (current >= self.targetValue) {
+                        self.currentValue = self.targetValue;
+                        clearInterval(timer);
+                    } else {
+                        self.currentValue = Math.floor(current);
+                    }
+                }, duration / steps);
+            }
+        };
+    });
+
 });

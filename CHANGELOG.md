@@ -5,6 +5,23 @@ All notable changes to the EWS Template Hub extension will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-02-22
+
+### Added
+- 8 Tier-2 Content Elements completing the full CE library (18 CEs total)
+  - Timeline: Vertical timeline with alternating left/right items, date badges, images, connecting line
+  - Pricing Table: Card-based pricing columns with featured/recommended badge, price display, features list, CTA buttons
+  - Team Members: Grid of member cards with photo, name, role, bio, and profile link
+  - Counter/Stats: Animated count-up numbers with IntersectionObserver trigger, prefix/suffix support (Alpine.js)
+  - Logo Cloud: Responsive logo grid, grayscale-to-color hover effect, optional links
+  - Text + Icon: Large icon/image + text with 4 layout variants (left/right/top/center)
+  - Contact Box: Contact card with SVG icons for phone/email/address, 3 style variants (card/inline/sidebar)
+  - Newsletter Signup: Email form shell with 3 styles (inline/stacked/minimal), configurable action URL
+- Database tables for IRRE child records (timeline_item, pricing_item, team_item, counter_item, logo_item)
+- `ewsCounter` Alpine.js component with scroll-triggered animation
+- Extended content-elements.css (+1,190 lines) with responsive layouts, dark frame overrides, print styles
+- Extended locallang_ce.xlf with labels for all new CEs
+
 ## [0.4.0] - 2026-02-22
 
 ### Added

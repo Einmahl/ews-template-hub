@@ -780,3 +780,533 @@ $GLOBALS['TCA']['tt_content']['types']['ewstemplates_sociallinks'] = [
     ],
 ];
 
+// ---------------------------------------------------------------------------
+// Timeline
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.timeline',
+        'value' => 'ewstemplates_timeline',
+        'icon' => 'content-menu-pages',
+        'group' => 'ews',
+    ]
+);
+
+$timelineColumns = [
+    'tx_ewstemplatehub_timeline_items' => [
+        'label' => $ll . 'field.timeline_items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_ewstemplatehub_timeline_item',
+            'foreign_field' => 'tt_content_uid',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 99,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'useSortable' => true,
+                'enabledControls' => [
+                    'dragdrop' => true,
+                    'new' => true,
+                    'delete' => true,
+                    'hide' => true,
+                    'info' => true,
+                ],
+                'showNewRecordLink' => true,
+                'newRecordLinkTitle' => $ll . 'field.timeline_items.add',
+            ],
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $timelineColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_timeline'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            tx_ewstemplatehub_timeline_items,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Pricing Table
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.pricing',
+        'value' => 'ewstemplates_pricing',
+        'icon' => 'content-table',
+        'group' => 'ews',
+    ]
+);
+
+$pricingColumns = [
+    'tx_ewstemplatehub_pricing_items' => [
+        'label' => $ll . 'field.pricing_items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_ewstemplatehub_pricing_item',
+            'foreign_field' => 'tt_content_uid',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 99,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'useSortable' => true,
+                'enabledControls' => [
+                    'dragdrop' => true,
+                    'new' => true,
+                    'delete' => true,
+                    'hide' => true,
+                    'info' => true,
+                ],
+                'showNewRecordLink' => true,
+                'newRecordLinkTitle' => $ll . 'field.pricing_items.add',
+            ],
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $pricingColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_pricing'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            tx_ewstemplatehub_columns,
+            tx_ewstemplatehub_pricing_items,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Team Members
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.team',
+        'value' => 'ewstemplates_team',
+        'icon' => 'content-card-group',
+        'group' => 'ews',
+    ]
+);
+
+$teamColumns = [
+    'tx_ewstemplatehub_team_items' => [
+        'label' => $ll . 'field.team_items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_ewstemplatehub_team_item',
+            'foreign_field' => 'tt_content_uid',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 99,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'useSortable' => true,
+                'enabledControls' => [
+                    'dragdrop' => true,
+                    'new' => true,
+                    'delete' => true,
+                    'hide' => true,
+                    'info' => true,
+                ],
+                'showNewRecordLink' => true,
+                'newRecordLinkTitle' => $ll . 'field.team_items.add',
+            ],
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $teamColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_team'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            tx_ewstemplatehub_columns,
+            tx_ewstemplatehub_team_items,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Counter / Stats
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.counter',
+        'value' => 'ewstemplates_counter',
+        'icon' => 'content-bullets',
+        'group' => 'ews',
+    ]
+);
+
+$counterColumns = [
+    'tx_ewstemplatehub_counter_items' => [
+        'label' => $ll . 'field.counter_items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_ewstemplatehub_counter_item',
+            'foreign_field' => 'tt_content_uid',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 99,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'useSortable' => true,
+                'enabledControls' => [
+                    'dragdrop' => true,
+                    'new' => true,
+                    'delete' => true,
+                    'hide' => true,
+                    'info' => true,
+                ],
+                'showNewRecordLink' => true,
+                'newRecordLinkTitle' => $ll . 'field.counter_items.add',
+            ],
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $counterColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_counter'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            tx_ewstemplatehub_counter_items,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Logo Cloud
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.logocloud',
+        'value' => 'ewstemplates_logocloud',
+        'icon' => 'content-image',
+        'group' => 'ews',
+    ]
+);
+
+$logoCloudColumns = [
+    'tx_ewstemplatehub_logo_items' => [
+        'label' => $ll . 'field.logo_items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_ewstemplatehub_logo_item',
+            'foreign_field' => 'tt_content_uid',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 99,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'useSortable' => true,
+                'enabledControls' => [
+                    'dragdrop' => true,
+                    'new' => true,
+                    'delete' => true,
+                    'hide' => true,
+                    'info' => true,
+                ],
+                'showNewRecordLink' => true,
+                'newRecordLinkTitle' => $ll . 'field.logo_items.add',
+            ],
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $logoCloudColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_logocloud'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            tx_ewstemplatehub_columns,
+            tx_ewstemplatehub_logo_items,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Text + Icon
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.texticon',
+        'value' => 'ewstemplates_texticon',
+        'icon' => 'content-beside-text-img-right',
+        'group' => 'ews',
+    ]
+);
+
+$textIconColumns = [
+    'tx_ewstemplatehub_texticon_layout' => [
+        'label' => $ll . 'field.texticon_layout',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                ['label' => $ll . 'field.texticon_layout.icon_left', 'value' => 'icon-left'],
+                ['label' => $ll . 'field.texticon_layout.icon_right', 'value' => 'icon-right'],
+                ['label' => $ll . 'field.texticon_layout.icon_top', 'value' => 'icon-top'],
+                ['label' => $ll . 'field.texticon_layout.icon_center', 'value' => 'icon-center'],
+            ],
+            'default' => 'icon-left',
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $textIconColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_texticon'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            subheader;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:subheader_formlabel,
+            bodytext;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:bodytext_formlabel,
+            tx_ewstemplatehub_texticon_layout,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:images,
+            image,
+        --div--;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:tabs.appearance,
+            header_link;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_link_formlabel,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'bodytext' => [
+            'config' => [
+                'enableRichtext' => true,
+            ],
+        ],
+        'image' => [
+            'config' => [
+                'maxitems' => 1,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Contact Box
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.contact',
+        'value' => 'ewstemplates_contact',
+        'icon' => 'content-info',
+        'group' => 'ews',
+    ]
+);
+
+$contactColumns = [
+    'tx_ewstemplatehub_contact_phone' => [
+        'label' => $ll . 'field.contact_phone',
+        'config' => [
+            'type' => 'input',
+            'size' => 30,
+            'max' => 50,
+        ],
+    ],
+    'tx_ewstemplatehub_contact_email' => [
+        'label' => $ll . 'field.contact_email',
+        'config' => [
+            'type' => 'email',
+            'size' => 40,
+        ],
+    ],
+    'tx_ewstemplatehub_contact_style' => [
+        'label' => $ll . 'field.contact_style',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                ['label' => $ll . 'field.contact_style.card', 'value' => 'card'],
+                ['label' => $ll . 'field.contact_style.inline', 'value' => 'inline'],
+                ['label' => $ll . 'field.contact_style.sidebar', 'value' => 'sidebar'],
+            ],
+            'default' => 'card',
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $contactColumns);
+
+$GLOBALS['TCA']['tt_content']['palettes']['ewsContactDetails'] = [
+    'label' => $ll . 'palette.contact_details',
+    'showitem' => 'tx_ewstemplatehub_contact_phone, tx_ewstemplatehub_contact_email',
+];
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_contact'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            bodytext;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:bodytext_formlabel,
+            --palette--;;ewsContactDetails,
+            tx_ewstemplatehub_contact_style,
+        --div--;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:tabs.appearance,
+            header_link;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_link_formlabel,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'bodytext' => [
+            'config' => [
+                'enableRichtext' => true,
+            ],
+        ],
+    ],
+];
+
+// ---------------------------------------------------------------------------
+// Newsletter Signup
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.newsletter',
+        'value' => 'ewstemplates_newsletter',
+        'icon' => 'content-form',
+        'group' => 'ews',
+    ]
+);
+
+$newsletterColumns = [
+    'tx_ewstemplatehub_newsletter_action' => [
+        'label' => $ll . 'field.newsletter_action',
+        'config' => [
+            'type' => 'input',
+            'size' => 60,
+            'max' => 500,
+            'placeholder' => 'https://...',
+        ],
+    ],
+    'tx_ewstemplatehub_newsletter_style' => [
+        'label' => $ll . 'field.newsletter_style',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                ['label' => $ll . 'field.newsletter_style.inline', 'value' => 'inline'],
+                ['label' => $ll . 'field.newsletter_style.stacked', 'value' => 'stacked'],
+                ['label' => $ll . 'field.newsletter_style.minimal', 'value' => 'minimal'],
+            ],
+            'default' => 'inline',
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $newsletterColumns);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_newsletter'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            subheader;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:subheader_formlabel,
+            bodytext;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:bodytext_formlabel,
+            tx_ewstemplatehub_newsletter_action,
+            tx_ewstemplatehub_newsletter_style,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'bodytext' => [
+            'config' => [
+                'enableRichtext' => true,
+            ],
+        ],
+    ],
+];
+

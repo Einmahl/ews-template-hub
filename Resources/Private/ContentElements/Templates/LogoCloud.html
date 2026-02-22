@@ -1,0 +1,48 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<f:variable name="columns" value="{data.tx_ewstemplatehub_columns}" />
+
+<div class="ews-logocloud ews-logocloud--cols-{columns}">
+    <f:if condition="{data.header}">
+        <h2 class="ews-logocloud__title">{data.header}</h2>
+    </f:if>
+
+    <div class="ews-logocloud__grid" role="list">
+        <f:for each="{items}" as="item">
+            <div class="ews-logocloud__item" role="listitem">
+                <f:if condition="{item.header_link}">
+                    <f:then>
+                        <f:link.typolink parameter="{item.header_link}" class="ews-logocloud__link" title="{item.header}">
+                            <f:if condition="{item.images}">
+                                <f:for each="{item.images}" as="logoImage" iteration="imgIter">
+                                    <f:if condition="{imgIter.isFirst}">
+                                        <f:image image="{logoImage}" alt="{item.header}" class="ews-logocloud__img" />
+                                    </f:if>
+                                </f:for>
+                            </f:if>
+                        </f:link.typolink>
+                    </f:then>
+                    <f:else>
+                        <div class="ews-logocloud__logo">
+                            <f:if condition="{item.images}">
+                                <f:for each="{item.images}" as="logoImage" iteration="imgIter">
+                                    <f:if condition="{imgIter.isFirst}">
+                                        <f:image image="{logoImage}" alt="{item.header}" class="ews-logocloud__img" />
+                                    </f:if>
+                                </f:for>
+                            </f:if>
+                        </div>
+                    </f:else>
+                </f:if>
+            </div>
+        </f:for>
+    </div>
+</div>
+
+</f:section>
+</html>

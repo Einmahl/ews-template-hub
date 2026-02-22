@@ -1,0 +1,47 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<f:variable name="layout" value="{data.tx_ewstemplatehub_texticon_layout}" />
+
+<div class="ews-texticon ews-texticon--{layout}">
+    <f:if condition="{images}">
+        <div class="ews-texticon__icon">
+            <f:for each="{images}" as="iconImage" iteration="imgIter">
+                <f:if condition="{imgIter.isFirst}">
+                    <f:image image="{iconImage}" alt="{iconImage.alternative}" class="ews-texticon__img" />
+                </f:if>
+            </f:for>
+        </div>
+    </f:if>
+
+    <div class="ews-texticon__content">
+        <f:if condition="{data.header}">
+            <h2 class="ews-texticon__heading">{data.header}</h2>
+        </f:if>
+
+        <f:if condition="{data.subheader}">
+            <p class="ews-texticon__subheading">{data.subheader}</p>
+        </f:if>
+
+        <f:if condition="{data.bodytext}">
+            <div class="ews-texticon__text">
+                {data.bodytext -> f:format.html()}
+            </div>
+        </f:if>
+
+        <f:if condition="{data.header_link}">
+            <div class="ews-texticon__action">
+                <f:link.typolink parameter="{data.header_link}" class="ews-texticon__button">
+                    <f:translate key="LLL:EXT:ews_template_hub/Resources/Private/Language/locallang_ce.xlf:texticon.link_default" default="Learn More" />
+                </f:link.typolink>
+            </div>
+        </f:if>
+    </div>
+</div>
+
+</f:section>
+</html>
