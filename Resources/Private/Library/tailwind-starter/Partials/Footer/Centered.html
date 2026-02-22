@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true">
+
+<footer class="text-gray-400 text-center" style="background-color: var(--ews-bg-footer)">
+    <div style="max-width: var(--ews-container-max)" class="mx-auto px-6 py-12">
+        <h3 class="text-white font-semibold mb-3">
+            <f:if condition="{settings.logoFile}">
+                <f:then>
+                    <img src="{settings.logoFile}" alt="{settings.siteName}" class="mx-auto nav-logo" style="max-height: var(--ews-logo-max-height)" />
+                </f:then>
+                <f:else>
+                    <span style="color: var(--ews-primary)">&#9679;</span> {settings.siteName}
+                </f:else>
+            </f:if>
+        </h3>
+        <p class="text-sm mb-4">Modern. Schnell. Individuell.</p>
+        <div class="flex justify-center space-x-4 text-sm mb-4">
+            <a href="/impressum" class="hover:text-white transition">Impressum</a>
+            <a href="/datenschutz" class="hover:text-white transition">Datenschutz</a>
+        </div>
+        <p class="text-sm mb-4">
+            info@example.com
+            <span class="mx-2">|</span>
+            +49 123 456789
+        </p>
+        <div class="border-t border-gray-800 mt-4 pt-4 text-sm">
+            &copy; <f:format.date format="Y">now</f:format.date> {settings.siteName} &mdash; Powered by EWS Template Hub
+        </div>
+    </div>
+</footer>
+
+</html>

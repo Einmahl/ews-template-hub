@@ -1,0 +1,19 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+    <div class="max-w-6xl mx-auto px-6 py-8">
+        <div class="grid md:grid-cols-12 gap-8">
+            <div class="md:col-span-8">
+                <f:format.raw>{content}</f:format.raw>
+            </div>
+            <aside class="md:col-span-4">
+                <f:format.raw>{contentSidebar}</f:format.raw>
+            </aside>
+        </div>
+    </div>
+</f:section>
+
+</html>

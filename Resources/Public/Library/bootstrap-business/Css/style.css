@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Bootstrap Business - Custom Styles
+   EWS Template Hub
+   ========================================================================== */
+
+/* CSS Custom Properties */
+:root {
+    /* Colors */
+    --ews-primary: #1a365d;
+    --ews-primary-light: #2d4a7a;
+    --ews-primary-dark: #0f2440;
+    --ews-accent: #e53e3e;
+    --ews-accent-hover: #c53030;
+    --ews-bg-body: #ffffff;
+    --ews-bg-footer: var(--ews-primary);
+    --ews-text-body: #1a202c;
+    --ews-text-nav: #ffffff;
+
+    /* Typography */
+    --ews-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --ews-font-heading: var(--ews-font-family);
+    --ews-font-size-base: 1rem;
+    --ews-line-height: 1.6;
+
+    /* Layout */
+    --ews-nav-height: 64px;
+    --ews-container-max: 1200px;
+    --ews-section-padding: 3rem;
+    --ews-radius: 0.375rem;
+    --ews-radius-lg: 0.75rem;
+
+    /* Logo */
+    --ews-logo-max-height: 40px;
+}
+
+/* Base */
+body {
+    font-family: var(--ews-font-family);
+    font-size: var(--ews-font-size-base);
+    line-height: var(--ews-line-height);
+    color: var(--ews-text-body);
+    background-color: var(--ews-bg-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--ews-font-heading);
+}
+
+/* Override Bootstrap primary color */
+.bg-primary,
+.navbar.bg-primary {
+    background-color: var(--ews-primary) !important;
+}
+
+.btn-primary {
+    background-color: var(--ews-primary);
+    border-color: var(--ews-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--ews-primary-light);
+    border-color: var(--ews-primary-light);
+}
+
+.btn-accent {
+    background: var(--ews-accent);
+    border-color: var(--ews-accent);
+    color: #fff;
+}
+
+.btn-accent:hover {
+    background: var(--ews-accent-hover);
+    border-color: var(--ews-accent-hover);
+    color: #fff;
+}
+
+/* Navbar */
+.navbar {
+    min-height: var(--ews-nav-height);
+}
+
+.navbar .navbar-brand {
+    font-weight: 700;
+}
+
+.navbar .nav-link.active {
+    font-weight: 600;
+}
+
+/* Logo */
+.navbar .navbar-brand img {
+    max-height: var(--ews-logo-max-height);
+    width: auto;
+}
+
+/* Footer */
+.site-footer {
+    background: var(--ews-bg-footer);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: #fff;
+}
+
+.site-footer h5 {
+    color: #fff;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background: transparent;
+    margin-bottom: 0;
+}
+
+/* Skip to content */
+.visually-hidden-focusable:not(:focus):not(:focus-within) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Focus styles for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--ews-primary);
+    outline-offset: 2px;
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Sticky Navigation */
+.navbar-sticky {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+/* Transparent Navigation */
+.navbar-transparent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    background: transparent !important;
+    transition: background-color 0.3s ease;
+}
+
+.navbar-transparent.scrolled {
+    position: fixed;
+    background-color: var(--ews-primary) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Centered Navigation */
+.navbar-centered .navbar-brand {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.navbar-centered .navbar-nav {
+    margin: 0 auto;
+}
+
+/* Hamburger-only Navigation */
+.navbar-hamburger .navbar-collapse {
+    display: none !important;
+}
+
+.navbar-hamburger .navbar-collapse.show {
+    display: block !important;
+}
+
+.navbar-hamburger .navbar-toggler {
+    display: block;
+}

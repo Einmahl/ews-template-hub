@@ -1,9 +1,4 @@
-# EWS Template Hub - Dynamic Template Paths
-# These paths are set based on the active template selected in the Backend module.
-# Override these in your site TypoScript if needed.
-
-plugin.tx_ewstemplatehub {
-    settings {
-        activeTemplate =
-    }
-}
+# EWS Template Hub - Base Setup
+# The active template's setup.typoscript (loaded via ext_localconf.php) defines the PAGE object.
+# This file provides shared configuration only - do NOT declare page = PAGE here,
+# as it would override the template-specific PAGE object.

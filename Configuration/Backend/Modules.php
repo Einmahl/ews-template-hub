@@ -11,7 +11,7 @@ return [
         'labels' => 'LLL:EXT:ews_template_hub/Resources/Private/Language/locallang_mod.xlf',
         'extensionName' => 'EwsTemplateHub',
         'controllerActions' => [
-            TemplateController::class => ['list', 'activate'],
+            TemplateController::class => ['list', 'activate', 'upload'],
         ],
     ],
 ];

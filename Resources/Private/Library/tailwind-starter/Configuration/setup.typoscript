@@ -1,0 +1,84 @@
+page = PAGE
+page {
+    typeNum = 0
+
+    meta {
+        viewport = width=device-width, initial-scale=1
+        robots = index,follow
+    }
+
+    includeCSS {
+        tailwind = EXT:ews_template_hub/Resources/Public/Library/tailwind-starter/Css/tailwind.css
+        style = EXT:ews_template_hub/Resources/Public/Library/tailwind-starter/Css/style.css
+        contentElements = EXT:ews_template_hub/Resources/Public/Library/tailwind-starter/Css/content-elements.css
+    }
+
+    includeJSFooter {
+        main = EXT:ews_template_hub/Resources/Public/Library/tailwind-starter/Js/main.js
+    }
+
+    10 = FLUIDTEMPLATE
+    10 {
+        templateName.cObject = CASE
+        templateName.cObject {
+            key.data = pagelayout
+            default = TEXT
+            default.value = Default
+            pagets__two_column = TEXT
+            pagets__two_column.value = TwoColumn
+            pagets__sidebar_left = TEXT
+            pagets__sidebar_left.value = SidebarLeft
+            pagets__sidebar_right = TEXT
+            pagets__sidebar_right.value = SidebarRight
+        }
+
+        templateRootPaths.10 = EXT:ews_template_hub/Resources/Private/Library/tailwind-starter/Templates/
+        layoutRootPaths.10 = EXT:ews_template_hub/Resources/Private/Library/tailwind-starter/Layouts/
+        partialRootPaths.10 = EXT:ews_template_hub/Resources/Private/Library/tailwind-starter/Partials/
+
+        settings {
+            siteName = {$plugin.tx_ewstemplatehub_tailwind.settings.siteName}
+            navigation.style = {$plugin.tx_ewstemplatehub_tailwind.settings.navigation.style}
+            footer.layout = {$plugin.tx_ewstemplatehub_tailwind.settings.footer.layout}
+            logoFile = {$plugin.tx_ewstemplatehub_tailwind.settings.logoFile}
+        }
+
+        dataProcessing {
+            10 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
+            10 {
+                levels = 2
+                as = mainNavigation
+            }
+            20 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
+            20 {
+                special = rootline
+                special.range = 0|-1
+                as = breadcrumb
+            }
+        }
+
+        variables {
+            content < styles.content.get
+            contentSidebar < styles.content.get
+            contentSidebar.select.where = {#colPos}=1
+            contentLeft < styles.content.get
+            contentLeft.select.where = {#colPos}=2
+        }
+    }
+
+    config {
+        absRefPrefix = auto
+        doctype = html5
+        htmlTag_setParams = none
+        compressCss = 1
+        compressJs = 1
+        concatenateCss = 1
+        concatenateJs = 1
+        pageTitleFirst = 1
+        no_cache = 0
+        sendCacheHeaders = 1
+        removeDefaultJS = 0
+        linkVars = L
+        prefixLocalAnchors = all
+    }
+}

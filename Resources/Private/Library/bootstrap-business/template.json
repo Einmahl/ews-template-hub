@@ -1,0 +1,30 @@
+{
+    "key": "bootstrap-business",
+    "name": "Bootstrap Business",
+    "description": "Professionelles Business-Template mit dynamischer Navigation, 4 BackendLayouts und vollständigem Content-Element-Styling. Ideal für Unternehmenswebsites.",
+    "version": "1.0.0",
+    "author": "EWS",
+    "framework": "bootstrap5",
+    "preview": "Library/bootstrap-business/preview.svg",
+    "tags": ["business", "corporate", "responsive", "bootstrap"],
+    "features": [
+        "dynamic-navigation",
+        "breadcrumbs",
+        "4-backend-layouts",
+        "content-element-styling",
+        "responsive",
+        "gdpr-compliant",
+        "accessibility"
+    ],
+    "assets": {
+        "css": [
+            "Css/bootstrap.min.css",
+            "Css/bootstrap-icons.min.css",
+            "Css/style.css",
+            "Css/content-elements.css"
+        ],
+        "js": [
+            "Js/bootstrap.bundle.min.js"
+        ]
+    }
+}

@@ -6,35 +6,125 @@
 <f:layout name="Default" />
 
 <f:section name="Content">
-    <h1>Template Hub</h1>
-    <p>Wähle ein Template aus und aktiviere es für deine Website.</p>
+    <style>
+        .ewsth-header { margin-bottom: 2rem; }
+        .ewsth-header h1 { font-size: 1.75rem; margin: 0 0 0.25rem 0; }
+        .ewsth-header p { color: #6c757d; margin: 0; }
+        .ewsth-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+        .ewsth-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .ewsth-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .ewsth-card--active { border-color: #28a745; box-shadow: 0 0 0 1px #28a745; }
+        .ewsth-preview {
+            height: 200px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .ewsth-preview img { width: 100%; height: 100%; object-fit: cover; }
+        .ewsth-preview-placeholder {
+            color: #94a3b8;
+            font-size: 3rem;
+        }
+        .ewsth-body { padding: 1.25rem; }
+        .ewsth-title { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0; display: flex; align-items: center; gap: 0.5rem; }
+        .ewsth-badge {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .ewsth-badge--active { background: #d4edda; color: #155724; }
+        .ewsth-badge--bootstrap { background: #e8daef; color: #6f42c1; }
+        .ewsth-badge--tailwind { background: #d1ecf1; color: #0c5460; }
+        .ewsth-desc { color: #6c757d; font-size: 0.875rem; margin: 0 0 0.75rem 0; line-height: 1.5; }
+        .ewsth-meta { font-size: 0.75rem; color: #adb5bd; margin: 0 0 1rem 0; }
+        .ewsth-tags { display: flex; gap: 0.35rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .ewsth-tag {
+            font-size: 0.7rem;
+            background: #f1f5f9;
+            color: #64748b;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+        .ewsth-upload {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .ewsth-upload h3 { font-size: 1rem; margin: 0 0 0.75rem 0; }
+        .ewsth-upload-form { display: flex; gap: 0.75rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+    </style>
+
+    <div class="ewsth-header">
+        <h1>Template Hub</h1>
+        <p>Templates durchsuchen, aktivieren oder neue per ZIP hochladen.</p>
+    </div>
+
+    <f:flashMessages />
 
     <f:if condition="{templates}">
         <f:then>
-            <div class="card-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+            <div class="ewsth-grid">
                 <f:for each="{templates}" as="template">
-                    <div class="card" style="border: 1px solid {f:if(condition: template.active, then: '#28a745', else: '#dee2e6')}; border-radius: 8px; overflow: hidden; background: #fff; {f:if(condition: template.active, then: 'box-shadow: 0 0 0 2px #28a745;', else: '')}">
-                        <f:if condition="{template.preview}">
-                            <div style="height: 180px; background: #f8f9fa; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-                                <img src="{template.preview}" alt="{template.name}" style="max-width: 100%; max-height: 100%; object-fit: cover;" />
-                            </div>
-                        </f:if>
-                        <div style="padding: 1rem;">
-                            <h3 style="margin: 0 0 0.5rem 0;">
+                    <div class="ewsth-card {f:if(condition: template.active, then: 'ewsth-card--active')}">
+                        <div class="ewsth-preview">
+                            <f:if condition="{template.preview}">
+                                <f:then>
+                                    <img src="{f:uri.resource(path: '{template.preview}', extensionName: 'EwsTemplateHub')}" alt="{template.name}" />
+                                </f:then>
+                                <f:else>
+                                    <span class="ewsth-preview-placeholder">&#9776;</span>
+                                </f:else>
+                            </f:if>
+                        </div>
+                        <div class="ewsth-body">
+                            <h3 class="ewsth-title">
                                 {template.name}
                                 <f:if condition="{template.active}">
-                                    <span class="badge badge-success" style="font-size: 0.75rem; background: #28a745; color: #fff; padding: 2px 8px; border-radius: 4px; margin-left: 0.5rem;">Aktiv</span>
+                                    <span class="ewsth-badge ewsth-badge--active">Aktiv</span>
+                                </f:if>
+                                <f:if condition="{template.framework} == 'bootstrap5'">
+                                    <span class="ewsth-badge ewsth-badge--bootstrap">Bootstrap</span>
+                                </f:if>
+                                <f:if condition="{template.framework} == 'tailwind'">
+                                    <span class="ewsth-badge ewsth-badge--tailwind">Tailwind</span>
                                 </f:if>
                             </h3>
-                            <p style="color: #6c757d; font-size: 0.9rem; margin: 0 0 1rem 0;">{template.description}</p>
-                            <p style="font-size: 0.8rem; color: #999; margin: 0 0 1rem 0;">Version: {template.version} | Autor: {template.author}</p>
+                            <p class="ewsth-desc">{template.description}</p>
+
+                            <f:if condition="{template.tags}">
+                                <div class="ewsth-tags">
+                                    <f:for each="{template.tags}" as="tag">
+                                        <span class="ewsth-tag">{tag}</span>
+                                    </f:for>
+                                </div>
+                            </f:if>
+
+                            <p class="ewsth-meta">v{template.version} &middot; {template.author}</p>
 
                             <f:if condition="{template.active}">
                                 <f:then>
-                                    <button class="btn btn-success" disabled="disabled">Aktiv</button>
+                                    <button class="btn btn-sm btn-success" disabled="disabled">
+                                        &#10003; Aktives Template
+                                    </button>
                                 </f:then>
                                 <f:else>
-                                    <f:link.action action="activate" arguments="{templateKey: template.key}" class="btn btn-primary">
+                                    <f:link.action action="activate" arguments="{templateKey: template.key}" class="btn btn-sm btn-default">
                                         Aktivieren
                                     </f:link.action>
                                 </f:else>
@@ -45,11 +135,26 @@
             </div>
         </f:then>
         <f:else>
-            <div class="callout callout-warning" style="margin-top: 1.5rem; padding: 1rem; background: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px;">
-                <p>Keine Templates gefunden. Bitte prüfe die Datei <code>Resources/Private/Library/library.json</code>.</p>
+            <div class="callout callout-info">
+                <p>Noch keine Templates vorhanden. Lade dein erstes Template als ZIP hoch.</p>
             </div>
         </f:else>
     </f:if>
+
+    <div class="ewsth-upload">
+        <h3>Template hochladen</h3>
+        <p style="color: #6c757d; font-size: 0.875rem; margin-bottom: 1rem;">
+            ZIP-Datei mit template.json, Fluid-Dateien und Assets hochladen.
+        </p>
+        <f:form action="upload" method="post" enctype="multipart/form-data" objectName="zipFile">
+            <div class="ewsth-upload-form">
+                <input type="file" name="tx_ewstemplatehub_ews_templatehub[zipFile]" accept=".zip" class="form-control" style="max-width: 300px;" />
+                <button type="submit" class="btn btn-primary btn-sm">
+                    Hochladen &amp; Installieren
+                </button>
+            </div>
+        </f:form>
+    </div>
 </f:section>
 
 </html>

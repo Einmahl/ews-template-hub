@@ -1,4 +1,6 @@
-# EWS Template Hub Constants
+# EWS Template Hub - Base Constants
+# Template-specific constants are loaded dynamically via ext_localconf.php
+
 plugin.tx_ewstemplatehub {
     settings {
         # The currently active template key (managed via Backend module)

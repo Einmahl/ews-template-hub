@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" fill="none">
+  <rect width="400" height="250" rx="8" fill="#f8fafc"/>
+  <!-- Navbar -->
+  <rect y="0" width="400" height="40" rx="8" fill="#0f172a"/>
+  <circle cx="25" cy="20" r="6" fill="#22c55e"/>
+  <rect x="38" y="13" width="70" height="14" rx="3" fill="rgba(255,255,255,0.9)"/>
+  <rect x="290" y="14" width="25" height="12" rx="2" fill="rgba(255,255,255,0.4)"/>
+  <rect x="325" y="14" width="25" height="12" rx="2" fill="rgba(255,255,255,0.4)"/>
+  <rect x="360" y="14" width="25" height="12" rx="2" fill="rgba(255,255,255,0.4)"/>
+  <!-- Hero -->
+  <rect y="40" width="400" height="100" fill="url(#twGrad)"/>
+  <circle cx="80" cy="80" r="50" fill="#22c55e" opacity="0.08"/>
+  <circle cx="340" cy="100" r="70" fill="#22c55e" opacity="0.06"/>
+  <rect x="110" y="60" width="180" height="14" rx="3" fill="rgba(255,255,255,0.95)"/>
+  <rect x="130" y="82" width="140" height="8" rx="2" fill="#22c55e"/>
+  <rect x="120" y="100" width="70" height="20" rx="6" fill="#16a34a"/>
+  <rect x="200" y="100" width="70" height="20" rx="6" fill="transparent" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+  <!-- Cards -->
+  <rect x="15" y="155" width="115" height="80" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="30" y="168" width="28" height="28" rx="8" fill="#dcfce7"/>
+  <rect x="30" y="205" width="80" height="6" rx="2" fill="#e2e8f0"/>
+  <rect x="30" y="217" width="60" height="6" rx="2" fill="#f1f5f9"/>
+  <rect x="142" y="155" width="115" height="80" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="157" y="168" width="28" height="28" rx="8" fill="#dcfce7"/>
+  <rect x="157" y="205" width="80" height="6" rx="2" fill="#e2e8f0"/>
+  <rect x="157" y="217" width="60" height="6" rx="2" fill="#f1f5f9"/>
+  <rect x="270" y="155" width="115" height="80" rx="12" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="285" y="168" width="28" height="28" rx="8" fill="#dcfce7"/>
+  <rect x="285" y="205" width="80" height="6" rx="2" fill="#e2e8f0"/>
+  <rect x="285" y="217" width="60" height="6" rx="2" fill="#f1f5f9"/>
+  <defs>
+    <linearGradient id="twGrad" x1="0" y1="40" x2="400" y2="140">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+</svg>
