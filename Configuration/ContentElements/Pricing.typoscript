@@ -1,0 +1,18 @@
+tt_content.ewstemplates_pricing =< lib.contentElement
+tt_content.ewstemplates_pricing {
+    templateName = Pricing
+    templateRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Templates/
+    partialRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Partials/
+    layoutRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Layouts/
+
+    dataProcessing {
+        10 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
+        10 {
+            table = tx_ewstemplatehub_pricing_item
+            pidInList = this
+            where.dataWrap = tt_content_uid={field:uid}
+            orderBy = sorting
+            as = items
+        }
+    }
+}

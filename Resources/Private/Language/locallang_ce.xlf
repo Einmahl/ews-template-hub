@@ -322,6 +322,187 @@
                 <source>Text Only</source>
             </trans-unit>
 
+            <!-- Timeline CType + fields -->
+            <trans-unit id="ctype.timeline" resname="ctype.timeline">
+                <source>Timeline</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_timeline_item" resname="tx_ewstemplatehub_timeline_item">
+                <source>Timeline Item</source>
+            </trans-unit>
+            <trans-unit id="field.timeline_items" resname="field.timeline_items">
+                <source>Timeline Items</source>
+            </trans-unit>
+            <trans-unit id="field.timeline_items.add" resname="field.timeline_items.add">
+                <source>Add Timeline Item</source>
+            </trans-unit>
+            <trans-unit id="field.timeline_date" resname="field.timeline_date">
+                <source>Date / Label</source>
+            </trans-unit>
+
+            <!-- Pricing CType + fields -->
+            <trans-unit id="ctype.pricing" resname="ctype.pricing">
+                <source>Pricing Table</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_pricing_item" resname="tx_ewstemplatehub_pricing_item">
+                <source>Pricing Plan</source>
+            </trans-unit>
+            <trans-unit id="field.pricing_items" resname="field.pricing_items">
+                <source>Pricing Plans</source>
+            </trans-unit>
+            <trans-unit id="field.pricing_items.add" resname="field.pricing_items.add">
+                <source>Add Pricing Plan</source>
+            </trans-unit>
+            <trans-unit id="field.pricing_plan_name" resname="field.pricing_plan_name">
+                <source>Plan Name</source>
+            </trans-unit>
+            <trans-unit id="field.pricing_price" resname="field.pricing_price">
+                <source>Price</source>
+            </trans-unit>
+            <trans-unit id="field.pricing_features" resname="field.pricing_features">
+                <source>Features</source>
+            </trans-unit>
+            <trans-unit id="field.pricing_featured" resname="field.pricing_featured">
+                <source>Featured / Recommended</source>
+            </trans-unit>
+
+            <!-- Team CType + fields -->
+            <trans-unit id="ctype.team" resname="ctype.team">
+                <source>Team Members</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_team_item" resname="tx_ewstemplatehub_team_item">
+                <source>Team Member</source>
+            </trans-unit>
+            <trans-unit id="field.team_items" resname="field.team_items">
+                <source>Team Members</source>
+            </trans-unit>
+            <trans-unit id="field.team_items.add" resname="field.team_items.add">
+                <source>Add Team Member</source>
+            </trans-unit>
+            <trans-unit id="field.team_name" resname="field.team_name">
+                <source>Name</source>
+            </trans-unit>
+            <trans-unit id="field.team_role" resname="field.team_role">
+                <source>Role / Position</source>
+            </trans-unit>
+            <trans-unit id="field.team_bio" resname="field.team_bio">
+                <source>Biography</source>
+            </trans-unit>
+            <trans-unit id="field.team_photo" resname="field.team_photo">
+                <source>Photo</source>
+            </trans-unit>
+
+            <!-- Counter CType + fields -->
+            <trans-unit id="ctype.counter" resname="ctype.counter">
+                <source>Counter / Stats</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_counter_item" resname="tx_ewstemplatehub_counter_item">
+                <source>Counter Item</source>
+            </trans-unit>
+            <trans-unit id="field.counter_items" resname="field.counter_items">
+                <source>Counter Items</source>
+            </trans-unit>
+            <trans-unit id="field.counter_items.add" resname="field.counter_items.add">
+                <source>Add Counter Item</source>
+            </trans-unit>
+            <trans-unit id="field.counter_label" resname="field.counter_label">
+                <source>Label</source>
+            </trans-unit>
+            <trans-unit id="field.counter_value" resname="field.counter_value">
+                <source>Value</source>
+            </trans-unit>
+            <trans-unit id="field.counter_prefix" resname="field.counter_prefix">
+                <source>Prefix</source>
+            </trans-unit>
+            <trans-unit id="field.counter_suffix" resname="field.counter_suffix">
+                <source>Suffix</source>
+            </trans-unit>
+
+            <!-- Logo Cloud CType + fields -->
+            <trans-unit id="ctype.logocloud" resname="ctype.logocloud">
+                <source>Logo Cloud</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_logo_item" resname="tx_ewstemplatehub_logo_item">
+                <source>Logo</source>
+            </trans-unit>
+            <trans-unit id="field.logo_items" resname="field.logo_items">
+                <source>Logos</source>
+            </trans-unit>
+            <trans-unit id="field.logo_items.add" resname="field.logo_items.add">
+                <source>Add Logo</source>
+            </trans-unit>
+            <trans-unit id="field.logo_alt_text" resname="field.logo_alt_text">
+                <source>Alt Text / Company Name</source>
+            </trans-unit>
+            <trans-unit id="field.logo_image" resname="field.logo_image">
+                <source>Logo Image</source>
+            </trans-unit>
+
+            <!-- Text + Icon CType + fields -->
+            <trans-unit id="ctype.texticon" resname="ctype.texticon">
+                <source>Text + Icon</source>
+            </trans-unit>
+            <trans-unit id="field.texticon_layout" resname="field.texticon_layout">
+                <source>Layout</source>
+            </trans-unit>
+            <trans-unit id="field.texticon_layout.icon_left" resname="field.texticon_layout.icon_left">
+                <source>Icon Left</source>
+            </trans-unit>
+            <trans-unit id="field.texticon_layout.icon_right" resname="field.texticon_layout.icon_right">
+                <source>Icon Right</source>
+            </trans-unit>
+            <trans-unit id="field.texticon_layout.icon_top" resname="field.texticon_layout.icon_top">
+                <source>Icon Top</source>
+            </trans-unit>
+            <trans-unit id="field.texticon_layout.icon_center" resname="field.texticon_layout.icon_center">
+                <source>Icon Center</source>
+            </trans-unit>
+
+            <!-- Contact Box CType + fields -->
+            <trans-unit id="ctype.contact" resname="ctype.contact">
+                <source>Contact Box</source>
+            </trans-unit>
+            <trans-unit id="field.contact_phone" resname="field.contact_phone">
+                <source>Phone</source>
+            </trans-unit>
+            <trans-unit id="field.contact_email" resname="field.contact_email">
+                <source>Email</source>
+            </trans-unit>
+            <trans-unit id="field.contact_style" resname="field.contact_style">
+                <source>Style</source>
+            </trans-unit>
+            <trans-unit id="field.contact_style.card" resname="field.contact_style.card">
+                <source>Card</source>
+            </trans-unit>
+            <trans-unit id="field.contact_style.inline" resname="field.contact_style.inline">
+                <source>Inline</source>
+            </trans-unit>
+            <trans-unit id="field.contact_style.sidebar" resname="field.contact_style.sidebar">
+                <source>Sidebar</source>
+            </trans-unit>
+            <trans-unit id="palette.contact_details" resname="palette.contact_details">
+                <source>Contact Details</source>
+            </trans-unit>
+
+            <!-- Newsletter CType + fields -->
+            <trans-unit id="ctype.newsletter" resname="ctype.newsletter">
+                <source>Newsletter Signup</source>
+            </trans-unit>
+            <trans-unit id="field.newsletter_action" resname="field.newsletter_action">
+                <source>Form Action URL</source>
+            </trans-unit>
+            <trans-unit id="field.newsletter_style" resname="field.newsletter_style">
+                <source>Style</source>
+            </trans-unit>
+            <trans-unit id="field.newsletter_style.inline" resname="field.newsletter_style.inline">
+                <source>Inline</source>
+            </trans-unit>
+            <trans-unit id="field.newsletter_style.stacked" resname="field.newsletter_style.stacked">
+                <source>Stacked</source>
+            </trans-unit>
+            <trans-unit id="field.newsletter_style.minimal" resname="field.newsletter_style.minimal">
+                <source>Minimal</source>
+            </trans-unit>
+
             <!-- Frontend labels -->
             <trans-unit id="hero.cta_default" resname="hero.cta_default">
                 <source>Learn More</source>
@@ -337,6 +518,33 @@
             </trans-unit>
             <trans-unit id="cta.link_default" resname="cta.link_default">
                 <source>Get Started</source>
+            </trans-unit>
+            <trans-unit id="pricing.recommended" resname="pricing.recommended">
+                <source>Recommended</source>
+            </trans-unit>
+            <trans-unit id="pricing.cta_default" resname="pricing.cta_default">
+                <source>Get Started</source>
+            </trans-unit>
+            <trans-unit id="team.link_default" resname="team.link_default">
+                <source>View Profile</source>
+            </trans-unit>
+            <trans-unit id="texticon.link_default" resname="texticon.link_default">
+                <source>Learn More</source>
+            </trans-unit>
+            <trans-unit id="contact.link_default" resname="contact.link_default">
+                <source>Get Directions</source>
+            </trans-unit>
+            <trans-unit id="newsletter.form_label" resname="newsletter.form_label">
+                <source>Newsletter signup</source>
+            </trans-unit>
+            <trans-unit id="newsletter.email_label" resname="newsletter.email_label">
+                <source>Email address</source>
+            </trans-unit>
+            <trans-unit id="newsletter.email_placeholder" resname="newsletter.email_placeholder">
+                <source>Enter your email</source>
+            </trans-unit>
+            <trans-unit id="newsletter.submit" resname="newsletter.submit">
+                <source>Subscribe</source>
             </trans-unit>
         </body>
     </file>

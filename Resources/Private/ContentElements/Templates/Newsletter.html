@@ -1,0 +1,52 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<f:variable name="newsletterStyle" value="{data.tx_ewstemplatehub_newsletter_style}" />
+<f:variable name="actionUrl" value="{data.tx_ewstemplatehub_newsletter_action}" />
+
+<div class="ews-newsletter ews-newsletter--{newsletterStyle}">
+    <div class="ews-newsletter__content">
+        <f:if condition="{data.header}">
+            <h2 class="ews-newsletter__title">{data.header}</h2>
+        </f:if>
+
+        <f:if condition="{data.subheader}">
+            <p class="ews-newsletter__subtitle">{data.subheader}</p>
+        </f:if>
+
+        <f:if condition="{data.bodytext}">
+            <div class="ews-newsletter__text">
+                {data.bodytext -> f:format.html()}
+            </div>
+        </f:if>
+    </div>
+
+    <form class="ews-newsletter__form ews-newsletter__form--{newsletterStyle}"
+          action="{actionUrl}"
+          method="post"
+          role="form"
+          aria-label="{f:translate(key: 'LLL:EXT:ews_template_hub/Resources/Private/Language/locallang_ce.xlf:newsletter.form_label', default: 'Newsletter signup')}">
+        <div class="ews-newsletter__field">
+            <label for="ews-newsletter-email-{data.uid}" class="ews-newsletter__label">
+                <f:translate key="LLL:EXT:ews_template_hub/Resources/Private/Language/locallang_ce.xlf:newsletter.email_label" default="Email address" />
+            </label>
+            <input type="email"
+                   id="ews-newsletter-email-{data.uid}"
+                   name="email"
+                   required="required"
+                   class="ews-newsletter__input"
+                   placeholder="{f:translate(key: 'LLL:EXT:ews_template_hub/Resources/Private/Language/locallang_ce.xlf:newsletter.email_placeholder', default: 'Enter your email')}"
+                   autocomplete="email" />
+        </div>
+        <button type="submit" class="ews-newsletter__button">
+            <f:translate key="LLL:EXT:ews_template_hub/Resources/Private/Language/locallang_ce.xlf:newsletter.submit" default="Subscribe" />
+        </button>
+    </form>
+</div>
+
+</f:section>
+</html>

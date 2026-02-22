@@ -1,0 +1,57 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<f:variable name="columns" value="{data.tx_ewstemplatehub_columns}" />
+
+<div class="ews-team ews-team--cols-{columns}">
+    <f:if condition="{data.header}">
+        <h2 class="ews-team__title">{data.header}</h2>
+    </f:if>
+
+    <div class="ews-team__grid">
+        <f:for each="{items}" as="item">
+            <div class="ews-team__card">
+                <f:if condition="{item.images}">
+                    <div class="ews-team__photo">
+                        <f:for each="{item.images}" as="teamImage" iteration="imgIter">
+                            <f:if condition="{imgIter.isFirst}">
+                                <f:image image="{teamImage}" alt="{teamImage.alternative}" class="ews-team__img" />
+                            </f:if>
+                        </f:for>
+                    </div>
+                </f:if>
+
+                <div class="ews-team__info">
+                    <f:if condition="{item.header}">
+                        <h3 class="ews-team__name">{item.header}</h3>
+                    </f:if>
+
+                    <f:if condition="{item.subheader}">
+                        <p class="ews-team__role">{item.subheader}</p>
+                    </f:if>
+
+                    <f:if condition="{item.bodytext}">
+                        <div class="ews-team__bio">
+                            {item.bodytext -> f:format.html()}
+                        </div>
+                    </f:if>
+
+                    <f:if condition="{item.header_link}">
+                        <div class="ews-team__link">
+                            <f:link.typolink parameter="{item.header_link}" class="ews-team__button" title="{f:translate(key: 'LLL:EXT:ews_template_hub/Resources/Private/Language/locallang_ce.xlf:team.link_default', default: 'View Profile')}">
+                                <f:translate key="LLL:EXT:ews_template_hub/Resources/Private/Language/locallang_ce.xlf:team.link_default" default="View Profile" />
+                            </f:link.typolink>
+                        </div>
+                    </f:if>
+                </div>
+            </div>
+        </f:for>
+    </div>
+</div>
+
+</f:section>
+</html>

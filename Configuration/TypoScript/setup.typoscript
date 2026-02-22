@@ -16,6 +16,14 @@
 @import 'EXT:ews_template_hub/Configuration/ContentElements/Testimonial.typoscript'
 @import 'EXT:ews_template_hub/Configuration/ContentElements/Quote.typoscript'
 @import 'EXT:ews_template_hub/Configuration/ContentElements/SocialLinks.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Timeline.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Pricing.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Team.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Counter.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/LogoCloud.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/TextIcon.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Contact.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/Newsletter.typoscript'
 
 # ---------------------------------------------------------------------------
 # Shared Content Element assets (CSS + JavaScript)

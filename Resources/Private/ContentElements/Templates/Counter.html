@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<div class="ews-counter">
+    <f:if condition="{data.header}">
+        <h2 class="ews-counter__title">{data.header}</h2>
+    </f:if>
+
+    <div class="ews-counter__grid" role="list">
+        <f:for each="{items}" as="item">
+            <div class="ews-counter__item"
+                 role="listitem"
+                 x-data="ewsCounter"
+                 data-target="{item.tx_ewstemplatehub_counter_value}">
+                <div class="ews-counter__value" aria-label="{item.header}: {item.tx_ewstemplatehub_counter_prefix}{item.tx_ewstemplatehub_counter_value}{item.tx_ewstemplatehub_counter_suffix}">
+                    <f:if condition="{item.tx_ewstemplatehub_counter_prefix}">
+                        <span class="ews-counter__prefix">{item.tx_ewstemplatehub_counter_prefix}</span>
+                    </f:if>
+                    <span class="ews-counter__number" x-text="currentValue">{item.tx_ewstemplatehub_counter_value}</span>
+                    <f:if condition="{item.tx_ewstemplatehub_counter_suffix}">
+                        <span class="ews-counter__suffix">{item.tx_ewstemplatehub_counter_suffix}</span>
+                    </f:if>
+                </div>
+                <f:if condition="{item.header}">
+                    <div class="ews-counter__label">{item.header}</div>
+                </f:if>
+            </div>
+        </f:for>
+    </div>
+</div>
+
+</f:section>
+</html>

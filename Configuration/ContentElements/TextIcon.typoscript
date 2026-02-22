@@ -1,0 +1,15 @@
+tt_content.ewstemplates_texticon =< lib.contentElement
+tt_content.ewstemplates_texticon {
+    templateName = TextIcon
+    templateRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Templates/
+    partialRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Partials/
+    layoutRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Layouts/
+
+    dataProcessing {
+        10 = TYPO3\CMS\Frontend\DataProcessing\FilesProcessor
+        10 {
+            references.fieldName = image
+            as = images
+        }
+    }
+}

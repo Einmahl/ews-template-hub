@@ -99,5 +99,77 @@ CREATE TABLE tt_content (
     tx_ewstemplatehub_testimonial_items int(11) DEFAULT '0' NOT NULL,
     tx_ewstemplatehub_quote_style varchar(20) DEFAULT 'standard' NOT NULL,
     tx_ewstemplatehub_social_items int(11) DEFAULT '0' NOT NULL,
-    tx_ewstemplatehub_social_style varchar(20) DEFAULT 'icon-text' NOT NULL
+    tx_ewstemplatehub_social_style varchar(20) DEFAULT 'icon-text' NOT NULL,
+    tx_ewstemplatehub_timeline_items int(11) DEFAULT '0' NOT NULL,
+    tx_ewstemplatehub_pricing_items int(11) DEFAULT '0' NOT NULL,
+    tx_ewstemplatehub_team_items int(11) DEFAULT '0' NOT NULL,
+    tx_ewstemplatehub_counter_items int(11) DEFAULT '0' NOT NULL,
+    tx_ewstemplatehub_logo_items int(11) DEFAULT '0' NOT NULL,
+    tx_ewstemplatehub_texticon_layout varchar(20) DEFAULT 'icon-left' NOT NULL,
+    tx_ewstemplatehub_contact_phone varchar(50) DEFAULT '' NOT NULL,
+    tx_ewstemplatehub_contact_email varchar(255) DEFAULT '' NOT NULL,
+    tx_ewstemplatehub_contact_style varchar(20) DEFAULT 'card' NOT NULL,
+    tx_ewstemplatehub_newsletter_action varchar(500) DEFAULT '' NOT NULL,
+    tx_ewstemplatehub_newsletter_style varchar(20) DEFAULT 'inline' NOT NULL
+);
+
+--
+-- Table structure for tx_ewstemplatehub_timeline_item
+--
+CREATE TABLE tx_ewstemplatehub_timeline_item (
+    tt_content_uid int(11) DEFAULT '0' NOT NULL,
+    header varchar(255) DEFAULT '' NOT NULL,
+    bodytext text,
+    tx_ewstemplatehub_date varchar(100) DEFAULT '' NOT NULL,
+    image int(11) DEFAULT '0' NOT NULL,
+    sorting int(11) DEFAULT '0' NOT NULL
+);
+
+--
+-- Table structure for tx_ewstemplatehub_pricing_item
+--
+CREATE TABLE tx_ewstemplatehub_pricing_item (
+    tt_content_uid int(11) DEFAULT '0' NOT NULL,
+    header varchar(255) DEFAULT '' NOT NULL,
+    subheader varchar(255) DEFAULT '' NOT NULL,
+    bodytext text,
+    header_link varchar(1024) DEFAULT '' NOT NULL,
+    tx_ewstemplatehub_pricing_featured tinyint(4) DEFAULT '0' NOT NULL,
+    sorting int(11) DEFAULT '0' NOT NULL
+);
+
+--
+-- Table structure for tx_ewstemplatehub_team_item
+--
+CREATE TABLE tx_ewstemplatehub_team_item (
+    tt_content_uid int(11) DEFAULT '0' NOT NULL,
+    header varchar(255) DEFAULT '' NOT NULL,
+    subheader varchar(255) DEFAULT '' NOT NULL,
+    bodytext text,
+    image int(11) DEFAULT '0' NOT NULL,
+    header_link varchar(1024) DEFAULT '' NOT NULL,
+    sorting int(11) DEFAULT '0' NOT NULL
+);
+
+--
+-- Table structure for tx_ewstemplatehub_counter_item
+--
+CREATE TABLE tx_ewstemplatehub_counter_item (
+    tt_content_uid int(11) DEFAULT '0' NOT NULL,
+    header varchar(255) DEFAULT '' NOT NULL,
+    tx_ewstemplatehub_counter_value varchar(20) DEFAULT '' NOT NULL,
+    tx_ewstemplatehub_counter_prefix varchar(10) DEFAULT '' NOT NULL,
+    tx_ewstemplatehub_counter_suffix varchar(10) DEFAULT '' NOT NULL,
+    sorting int(11) DEFAULT '0' NOT NULL
+);
+
+--
+-- Table structure for tx_ewstemplatehub_logo_item
+--
+CREATE TABLE tx_ewstemplatehub_logo_item (
+    tt_content_uid int(11) DEFAULT '0' NOT NULL,
+    header varchar(255) DEFAULT '' NOT NULL,
+    image int(11) DEFAULT '0' NOT NULL,
+    header_link varchar(1024) DEFAULT '' NOT NULL,
+    sorting int(11) DEFAULT '0' NOT NULL
 );
