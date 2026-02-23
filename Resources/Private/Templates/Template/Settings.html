@@ -61,14 +61,11 @@
                         <label>{color.label}</label>
                         <div class="ewsth-color-row">
                             <input type="color"
-                                   value="{f:if(condition: '{settings.colors.{color.key}}', then: '{settings.colors.{color.key}}', else: '#ffffff')}"
-                                   onchange="this.nextElementSibling.value = this.value" />
+                                   value="{f:if(condition: '{settings.colors.{color.key}}', then: '{settings.colors.{color.key}}', else: '#ffffff')}" />
                             <input type="text"
                                    name="tx_ewstemplatehub_ews_templatehub[{color.key}]"
                                    value="{settings.colors.{color.key}}"
-                                   class="ewsth-hex"
-                                   placeholder="#000000"
-                                   onchange="if(this.value) this.previousElementSibling.value = this.value" />
+                                   class="ewsth-hex" />
                         </div>
                     </div>
                 </f:for>

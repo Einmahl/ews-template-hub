@@ -1,0 +1,40 @@
+plugin.tx_ewstemplatehub_tailwind {
+    settings {
+        meta.author = EWS
+        footerNavigationPid =
+        siteName = Mein Unternehmen
+
+        # Navigation style: Standard, Centered, Hamburger
+        navigation.style = Standard
+        # Navigation position: top, sidebar-left, top-sidebar
+        navigation.position = sidebar-left
+        # Navigation behavior: static, sticky, fixed
+        navigation.behavior = sticky
+        # Navigation width: full, container
+        navigation.width = full
+        # Navigation transparent over hero
+        navigation.transparent = 0
+
+        # Footer layout: ThreeColumn, TwoColumn, Minimal, Centered
+        footer.layout = Minimal
+
+        # Layout mode: full-width, boxed
+        layout.mode = full-width
+        # Container max width in px
+        layout.containerWidth = 1140
+        # Section padding: small, normal, large
+        layout.sectionPadding = small
+        # Border radius: none, small, medium, large
+        layout.borderRadius = small
+
+        # Hero type: none, color, gradient, image
+        hero.type = gradient
+        # Hero height: small, medium, large
+        hero.height = small
+        # Hero text alignment: left, center, right
+        hero.alignment = right
+
+        # Logo file path
+        logoFile = EXT:ews_template_hub/Resources/Public/Library/ews1-tempalte/Images/logo.svg
+    }
+}

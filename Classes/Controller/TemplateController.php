@@ -9,6 +9,7 @@ use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
+use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
@@ -22,6 +23,9 @@ final class TemplateController extends ActionController
     public function listAction(): ResponseInterface
     {
         $templates = $this->templateService->getAvailableTemplates();
+
+        GeneralUtility::makeInstance(PageRenderer::class)
+            ->addJsFooterFile('EXT:ews_template_hub/Resources/Public/JavaScript/backend-module.js');
 
         $moduleTemplate = $this->moduleTemplateFactory->create($this->request);
         $moduleTemplate->assignMultiple([
@@ -133,11 +137,25 @@ final class TemplateController extends ActionController
 
         $settings = $this->templateService->getTemplateSettings($activeTemplate['key']);
 
+        // Merge template defaults so the form shows current effective values
+        $mergedSettings = $settings;
+        $mergedSettings['colors'] = array_merge(
+            $activeTemplate['colors'] ?? [],
+            $settings['colors'] ?? [],
+        );
+        $mergedSettings['typography'] = array_merge(
+            $activeTemplate['typography'] ?? [],
+            $settings['typography'] ?? [],
+        );
+
+        GeneralUtility::makeInstance(PageRenderer::class)
+            ->addJsFooterFile('EXT:ews_template_hub/Resources/Public/JavaScript/backend-module.js');
+
         $moduleTemplate = $this->moduleTemplateFactory->create($this->request);
         $moduleTemplate->assignMultiple([
             'template' => $activeTemplate,
-            'settings' => $settings,
-            'settingsJson' => json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+            'settings' => $mergedSettings,
+            'settingsJson' => json_encode($mergedSettings, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
         ]);
 
         return $moduleTemplate->renderResponse('Template/Settings');
