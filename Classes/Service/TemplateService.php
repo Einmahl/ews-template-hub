@@ -176,7 +176,251 @@ final class TemplateService
             GeneralUtility::rmdir($subDir, true);
         }
 
+        // Publish assets from Private/Library/{key}/Assets/ to Public/Library/{key}/
+        $this->publishAssets($templateKey, $templateJson);
+
         return ['success' => true, 'key' => $templateKey, 'name' => $templateJson['name'] ?? $templateKey];
+    }
+
+    /**
+     * Copy template assets to the Public directory and ensure framework files are present.
+     */
+    private function publishAssets(string $templateKey, array $templateJson): void
+    {
+        $extPath = GeneralUtility::getFileAbsFileName('EXT:ews_template_hub/');
+        $privateAssetsDir = $extPath . 'Resources/Private/Library/' . $templateKey . '/Assets/';
+        $publicDir = $extPath . 'Resources/Public/Library/' . $templateKey . '/';
+
+        // Create public directories
+        GeneralUtility::mkdir_deep($publicDir . 'Css');
+        GeneralUtility::mkdir_deep($publicDir . 'Js');
+
+        // Copy custom CSS/JS from the ZIP's Assets directory
+        if (is_dir($privateAssetsDir . 'Css')) {
+            $this->copyDirectory($privateAssetsDir . 'Css', $publicDir . 'Css');
+        }
+        if (is_dir($privateAssetsDir . 'Js')) {
+            $this->copyDirectory($privateAssetsDir . 'Js', $publicDir . 'Js');
+        }
+
+        // Determine base template for framework files
+        $framework = $templateJson['framework'] ?? 'bootstrap5';
+        $baseTemplate = $framework === 'bootstrap5' ? 'bootstrap-business' : 'tailwind-starter';
+        $basePublicDir = $extPath . 'Resources/Public/Library/' . $baseTemplate . '/';
+
+        // Copy missing framework files from base template
+        $requiredAssets = array_merge(
+            $templateJson['assets']['css'] ?? [],
+            $templateJson['assets']['js'] ?? []
+        );
+
+        foreach ($requiredAssets as $asset) {
+            $targetFile = $publicDir . $asset;
+            if (!file_exists($targetFile) && file_exists($basePublicDir . $asset)) {
+                $targetSubDir = dirname($targetFile);
+                if (!is_dir($targetSubDir)) {
+                    GeneralUtility::mkdir_deep($targetSubDir);
+                }
+                copy($basePublicDir . $asset, $targetFile);
+            }
+        }
+
+        // Copy font files if they exist in the base template
+        $baseFontsDir = $basePublicDir . 'Css/fonts/';
+        $targetFontsDir = $publicDir . 'Css/fonts/';
+        if (is_dir($baseFontsDir) && !is_dir($targetFontsDir)) {
+            $this->copyDirectory($baseFontsDir, $targetFontsDir);
+        }
+
+        // Copy preview image if present in the ZIP's Assets/Images directory
+        $previewCandidates = ['preview.svg', 'preview.png', 'preview.jpg'];
+        foreach ($previewCandidates as $candidate) {
+            $previewSource = $privateAssetsDir . 'Images/' . $candidate;
+            if (file_exists($previewSource)) {
+                copy($previewSource, $publicDir . $candidate);
+                break;
+            }
+        }
+    }
+
+    /**
+     * Recursively copy a directory.
+     */
+    private function copyDirectory(string $source, string $destination): void
+    {
+        if (!is_dir($source)) {
+            return;
+        }
+
+        GeneralUtility::mkdir_deep($destination);
+
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($source, \FilesystemIterator::SKIP_DOTS),
+            \RecursiveIteratorIterator::SELF_FIRST
+        );
+
+        foreach ($iterator as $item) {
+            $relativePath = substr($item->getPathname(), strlen($source));
+            $target = $destination . $relativePath;
+            if ($item->isDir()) {
+                GeneralUtility::mkdir_deep($target);
+            } else {
+                copy($item->getPathname(), $target);
+            }
+        }
+    }
+
+    /**
+     * Get custom overrides for a template (CSS variables, nav style, footer layout).
+     */
+    public function getTemplateSettings(string $templateKey): array
+    {
+        $path = $this->getTemplateSettingsPath($templateKey);
+        if (!file_exists($path)) {
+            return [];
+        }
+        $data = json_decode(file_get_contents($path), true);
+        return is_array($data) ? $data : [];
+    }
+
+    /**
+     * Save custom overrides for a template.
+     */
+    public function saveTemplateSettings(string $templateKey, array $settings): bool
+    {
+        if (!preg_match('/^[a-zA-Z0-9_-]+$/', $templateKey)) {
+            return false;
+        }
+
+        $dir = Environment::getVarPath() . '/ews_template_hub/';
+        if (!is_dir($dir)) {
+            GeneralUtility::mkdir_deep($dir);
+        }
+
+        $json = json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+        $result = file_put_contents($this->getTemplateSettingsPath($templateKey), $json);
+
+        if ($result !== false) {
+            $this->generateOverrideCss($templateKey, $settings);
+        }
+
+        return $result !== false;
+    }
+
+    /**
+     * Generate a CSS override file from template settings.
+     */
+    private function generateOverrideCss(string $templateKey, array $settings): void
+    {
+        $cssVarMap = [
+            'primary' => '--ews-primary',
+            'primaryLight' => '--ews-primary-light',
+            'primaryDark' => '--ews-primary-dark',
+            'accent' => '--ews-accent',
+            'accentHover' => '--ews-accent-hover',
+            'bodyBackground' => '--ews-bg-body',
+            'cardBackground' => '--ews-bg-card',
+            'footerBackground' => '--ews-bg-footer',
+            'textBody' => '--ews-text-body',
+            'textHeading' => '--ews-text-heading',
+            'textMuted' => '--ews-text-muted',
+            'textNav' => '--ews-text-nav',
+            'textFooter' => '--ews-text-footer',
+            'textFooterHeading' => '--ews-text-footer-heading',
+            'fontFamily' => '--ews-font-family',
+            'headingFontFamily' => '--ews-font-heading',
+            'baseFontSize' => '--ews-font-size-base',
+            'lineHeight' => '--ews-line-height',
+            'logoMaxHeight' => '--ews-logo-max-height',
+        ];
+
+        $lines = [];
+        $colors = $settings['colors'] ?? [];
+        $typography = $settings['typography'] ?? [];
+        $logo = $settings['logo'] ?? [];
+
+        $allValues = array_merge($colors, $typography, $logo);
+
+        foreach ($allValues as $key => $value) {
+            if (!empty($value) && isset($cssVarMap[$key])) {
+                $lines[] = '    ' . $cssVarMap[$key] . ': ' . $value . ';';
+            }
+        }
+
+        if (empty($lines)) {
+            // Remove override file if no settings
+            $cssPath = $this->getOverrideCssPath($templateKey);
+            if (file_exists($cssPath)) {
+                unlink($cssPath);
+            }
+            return;
+        }
+
+        $css = "/* Auto-generated by EWS Template Hub - Do not edit manually */\n";
+        $css .= ":root {\n" . implode("\n", $lines) . "\n}\n";
+
+        $cssPath = $this->getOverrideCssPath($templateKey);
+        $cssDir = dirname($cssPath);
+        if (!is_dir($cssDir)) {
+            GeneralUtility::mkdir_deep($cssDir);
+        }
+        file_put_contents($cssPath, $css);
+    }
+
+    /**
+     * Get the path to the override CSS file for a template.
+     */
+    public function getOverrideCssPath(string $templateKey): string
+    {
+        $extPath = GeneralUtility::getFileAbsFileName('EXT:ews_template_hub/');
+        return $extPath . 'Resources/Public/Library/' . $templateKey . '/Css/override.css';
+    }
+
+    /**
+     * Check if a template has an override CSS file.
+     */
+    public function hasOverrideCss(string $templateKey): bool
+    {
+        return file_exists($this->getOverrideCssPath($templateKey));
+    }
+
+    private function getTemplateSettingsPath(string $templateKey): string
+    {
+        return Environment::getVarPath() . '/ews_template_hub/' . $templateKey . '_settings.json';
+    }
+
+    public function deleteTemplate(string $templateKey): array
+    {
+        // Validate key format (prevent path traversal)
+        if (!preg_match('/^[a-zA-Z0-9_-]+$/', $templateKey)) {
+            return ['success' => false, 'error' => 'Ungültiger Template-Key.'];
+        }
+
+        $extPath = GeneralUtility::getFileAbsFileName('EXT:ews_template_hub/');
+        $privateDir = $extPath . 'Resources/Private/Library/' . $templateKey . '/';
+        $publicDir = $extPath . 'Resources/Public/Library/' . $templateKey . '/';
+
+        if (!is_dir($privateDir)) {
+            return ['success' => false, 'error' => 'Template "' . $templateKey . '" wurde nicht gefunden.'];
+        }
+
+        // If the deleted template is the active one, clear the active setting
+        if ($this->getActiveTemplateKey() === $templateKey) {
+            $settingsPath = $this->getSettingsFilePath();
+            if (file_exists($settingsPath)) {
+                unlink($settingsPath);
+            }
+        }
+
+        // Remove private library directory
+        GeneralUtility::rmdir($privateDir, true);
+
+        // Remove published public assets
+        if (is_dir($publicDir)) {
+            GeneralUtility::rmdir($publicDir, true);
+        }
+
+        return ['success' => true];
     }
 
     private function getSettingsFilePath(): string

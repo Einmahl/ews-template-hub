@@ -97,6 +97,134 @@ final class TemplateController extends ActionController
         return $this->redirect('list');
     }
 
+    public function deleteAction(string $templateKey): ResponseInterface
+    {
+        $result = $this->templateService->deleteTemplate($templateKey);
+
+        if ($result['success']) {
+            $this->flushCaches();
+            $this->addFlashMessage(
+                'Template "' . $templateKey . '" wurde gelöscht.',
+                'Template gelöscht',
+                ContextualFeedbackSeverity::OK,
+            );
+        } else {
+            $this->addFlashMessage(
+                $result['error'],
+                'Fehler beim Löschen',
+                ContextualFeedbackSeverity::ERROR,
+            );
+        }
+
+        return $this->redirect('list');
+    }
+
+    public function settingsAction(): ResponseInterface
+    {
+        $activeTemplate = $this->templateService->getActiveTemplate();
+        if (!$activeTemplate) {
+            $this->addFlashMessage(
+                'Bitte zuerst ein Template aktivieren.',
+                'Kein aktives Template',
+                ContextualFeedbackSeverity::WARNING,
+            );
+            return $this->redirect('list');
+        }
+
+        $settings = $this->templateService->getTemplateSettings($activeTemplate['key']);
+
+        $moduleTemplate = $this->moduleTemplateFactory->create($this->request);
+        $moduleTemplate->assignMultiple([
+            'template' => $activeTemplate,
+            'settings' => $settings,
+            'settingsJson' => json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+        ]);
+
+        return $moduleTemplate->renderResponse('Template/Settings');
+    }
+
+    public function saveSettingsAction(): ResponseInterface
+    {
+        $activeTemplate = $this->templateService->getActiveTemplate();
+        if (!$activeTemplate) {
+            return $this->redirect('list');
+        }
+
+        $formData = $this->request->getParsedBody()['tx_ewstemplatehub_ews_templatehub'] ?? [];
+
+        $settings = [
+            'colors' => [
+                'primary' => $formData['primary'] ?? '',
+                'primaryLight' => $formData['primaryLight'] ?? '',
+                'primaryDark' => $formData['primaryDark'] ?? '',
+                'accent' => $formData['accent'] ?? '',
+                'accentHover' => $formData['accentHover'] ?? '',
+                'bodyBackground' => $formData['bodyBackground'] ?? '',
+                'cardBackground' => $formData['cardBackground'] ?? '',
+                'footerBackground' => $formData['footerBackground'] ?? '',
+                'textBody' => $formData['textBody'] ?? '',
+                'textHeading' => $formData['textHeading'] ?? '',
+                'textMuted' => $formData['textMuted'] ?? '',
+                'textNav' => $formData['textNav'] ?? '',
+                'textFooter' => $formData['textFooter'] ?? '',
+                'textFooterHeading' => $formData['textFooterHeading'] ?? '',
+            ],
+            'typography' => [
+                'fontFamily' => $formData['fontFamily'] ?? '',
+                'headingFontFamily' => $formData['headingFontFamily'] ?? '',
+                'baseFontSize' => $formData['baseFontSize'] ?? '',
+                'lineHeight' => $formData['lineHeight'] ?? '',
+            ],
+            'logo' => [
+                'logoMaxHeight' => $formData['logoMaxHeight'] ?? '',
+            ],
+        ];
+
+        // Remove empty values
+        foreach ($settings as $group => &$fields) {
+            $fields = array_filter($fields, static fn($v) => $v !== '');
+        }
+        $settings = array_filter($settings);
+
+        $success = $this->templateService->saveTemplateSettings($activeTemplate['key'], $settings);
+
+        if ($success) {
+            $this->flushCaches();
+            $this->addFlashMessage(
+                'Einstellungen für "' . $activeTemplate['name'] . '" wurden gespeichert.',
+                'Einstellungen gespeichert',
+                ContextualFeedbackSeverity::OK,
+            );
+        } else {
+            $this->addFlashMessage(
+                'Einstellungen konnten nicht gespeichert werden.',
+                'Fehler',
+                ContextualFeedbackSeverity::ERROR,
+            );
+        }
+
+        return $this->redirect('settings');
+    }
+
+    public function resetSettingsAction(): ResponseInterface
+    {
+        $activeTemplate = $this->templateService->getActiveTemplate();
+        if (!$activeTemplate) {
+            return $this->redirect('list');
+        }
+
+        $this->templateService->saveTemplateSettings($activeTemplate['key'], []);
+        $this->flushCaches();
+
+        $this->addFlashMessage(
+            'Einstellungen wurden auf Standard zurückgesetzt.',
+            'Zurückgesetzt',
+            ContextualFeedbackSeverity::OK,
+        );
+
+        return $this->redirect('settings');
+    }
+
     private function flushCaches(): void
     {
         $cacheManager = GeneralUtility::makeInstance(CacheManager::class);

@@ -1,0 +1,49 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<div class="ews-grid ews-grid--cols-{data.tx_ewstemplatehub_grid_columns} ews-grid--gap-{data.tx_ewstemplatehub_grid_gap}">
+    <f:if condition="{data.header}">
+        <h2 class="ews-grid__title">{data.header}</h2>
+    </f:if>
+
+    <div class="ews-grid__row">
+        <f:for each="{columns}" as="column">
+            <div class="ews-grid__col">
+                <f:if condition="{column.images}">
+                    <div class="ews-grid__image">
+                        <f:for each="{column.images}" as="colImage" iteration="imgIter">
+                            <f:if condition="{imgIter.isFirst}">
+                                <f:image image="{colImage}" alt="{colImage.alternative}" class="ews-grid__img" />
+                            </f:if>
+                        </f:for>
+                    </div>
+                </f:if>
+
+                <f:if condition="{column.header}">
+                    <h3 class="ews-grid__col-title">{column.header}</h3>
+                </f:if>
+
+                <f:if condition="{column.bodytext}">
+                    <div class="ews-grid__content">
+                        {column.bodytext -> f:format.html()}
+                    </div>
+                </f:if>
+
+                <f:if condition="{column.header_link}">
+                    <div class="ews-grid__link">
+                        <f:link.typolink parameter="{column.header_link}" class="ews-grid__btn">
+                            <f:translate key="LLL:EXT:ews_template_hub/Resources/Private/Language/locallang_ce.xlf:grid.link_default" default="Read More" />
+                        </f:link.typolink>
+                    </div>
+                </f:if>
+            </div>
+        </f:for>
+    </div>
+</div>
+
+</f:section>
+</html>

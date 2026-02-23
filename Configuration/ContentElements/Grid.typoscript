@@ -1,0 +1,26 @@
+tt_content.ewstemplates_grid =< lib.contentElement
+tt_content.ewstemplates_grid {
+    templateName = Grid
+    templateRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Templates/
+    partialRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Partials/
+    layoutRootPaths.100 = EXT:ews_template_hub/Resources/Private/ContentElements/Layouts/
+
+    dataProcessing {
+        10 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
+        10 {
+            table = tx_ewstemplatehub_grid_column
+            pidInList = this
+            where.dataWrap = tt_content_uid={field:uid}
+            orderBy = sorting
+            as = columns
+
+            dataProcessing {
+                10 = TYPO3\CMS\Frontend\DataProcessing\FilesProcessor
+                10 {
+                    references.fieldName = image
+                    as = images
+                }
+            }
+        }
+    }
+}

@@ -503,6 +503,56 @@
                 <source>Minimal</source>
             </trans-unit>
 
+            <!-- Grid Layout CType + fields -->
+            <trans-unit id="ctype.grid" resname="ctype.grid">
+                <source>Grid Layout</source>
+            </trans-unit>
+            <trans-unit id="tx_ewstemplatehub_grid_column" resname="tx_ewstemplatehub_grid_column">
+                <source>Grid Column</source>
+            </trans-unit>
+            <trans-unit id="field.grid_items" resname="field.grid_items">
+                <source>Grid Columns</source>
+            </trans-unit>
+            <trans-unit id="field.grid_items.add" resname="field.grid_items.add">
+                <source>Add Column</source>
+            </trans-unit>
+            <trans-unit id="field.grid_columns" resname="field.grid_columns">
+                <source>Number of Columns</source>
+            </trans-unit>
+            <trans-unit id="field.grid_columns.1" resname="field.grid_columns.1">
+                <source>1 Column</source>
+            </trans-unit>
+            <trans-unit id="field.grid_columns.2" resname="field.grid_columns.2">
+                <source>2 Columns</source>
+            </trans-unit>
+            <trans-unit id="field.grid_columns.3" resname="field.grid_columns.3">
+                <source>3 Columns</source>
+            </trans-unit>
+            <trans-unit id="field.grid_columns.4" resname="field.grid_columns.4">
+                <source>4 Columns</source>
+            </trans-unit>
+            <trans-unit id="field.grid_gap" resname="field.grid_gap">
+                <source>Column Gap</source>
+            </trans-unit>
+            <trans-unit id="field.grid_gap.none" resname="field.grid_gap.none">
+                <source>None</source>
+            </trans-unit>
+            <trans-unit id="field.grid_gap.small" resname="field.grid_gap.small">
+                <source>Small</source>
+            </trans-unit>
+            <trans-unit id="field.grid_gap.normal" resname="field.grid_gap.normal">
+                <source>Normal</source>
+            </trans-unit>
+            <trans-unit id="field.grid_gap.large" resname="field.grid_gap.large">
+                <source>Large</source>
+            </trans-unit>
+            <trans-unit id="palette.grid_settings" resname="palette.grid_settings">
+                <source>Grid Settings</source>
+            </trans-unit>
+            <trans-unit id="grid.link_default" resname="grid.link_default">
+                <source>Read More</source>
+            </trans-unit>
+
             <!-- Frontend labels -->
             <trans-unit id="hero.cta_default" resname="hero.cta_default">
                 <source>Learn More</source>

@@ -5,6 +5,28 @@ All notable changes to the EWS Template Hub extension will be documented in this
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-02-22
+
+### Added
+- Comprehensive PHPUnit 11 test suite (404 tests, 832 assertions)
+  - ContentElementTest: 180 tests validating all 18 CEs (TypoScript, Fluid, IRRE, SQL, TCA)
+  - TcaComplianceTest: 108 tests for TYPO3 v13 TCA standards
+  - TemplateStructureTest: 48 tests for template file structure and consistency
+  - TemplateServiceTest: 24 tests for service logic (discovery, ZIP, path traversal)
+  - ExtensionConfigTest: 44 tests for ext_emconf, composer.json, Services.yaml
+- Asset auto-publishing in `TemplateService::installFromZip()`
+  - New `publishAssets()` method copies CSS/JS from Private/Assets/ to Public/Library/
+  - New `copyDirectory()` helper for recursive directory copying
+  - Missing framework files (bootstrap.min.css etc.) auto-copied from base template
+  - Font directories auto-copied from base template
+- TODO.md roadmap with prioritized task list
+
+### Fixed
+- Google Fonts URL generation in Template Designer: `extractPrimaryFont()` now extracts
+  only the font name from CSS font-family stacks instead of encoding the entire value
+- `useFontLoader.ts`: spaces in font names now encoded as `+` instead of `%20`
+- composer.json: replaced non-standard "company" author field with "homepage"
+
 ## [0.5.0] - 2026-02-22
 
 ### Added

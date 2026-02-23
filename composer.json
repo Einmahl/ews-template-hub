@@ -6,7 +6,7 @@
     "authors": [
         {
             "name": "Andreas",
-            "company": "EWS",
+            "homepage": "https://ews.de",
             "role": "Developer"
         }
     ],
@@ -17,9 +17,17 @@
         "typo3/cms-extbase": "^13.0",
         "typo3/cms-fluid": "^13.0"
     },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
     "autoload": {
         "psr-4": {
             "Ews\\EwsTemplateHub\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ews\\EwsTemplateHub\\Tests\\": "Tests/"
         }
     },
     "extra": {

@@ -62,4 +62,14 @@ defined('TYPO3') or die();
             '@import "' . $libraryBase . 'Configuration/PageTS/BackendLayouts.tsconfig"'
         );
     }
+
+    // Include override CSS if the admin has saved custom settings
+    $overrideCssFile = \TYPO3\CMS\Core\Utility\GeneralUtility::getFileAbsFileName(
+        'EXT:ews_template_hub/Resources/Public/Library/' . $activeTemplate . '/Css/override.css'
+    );
+    if ($overrideCssFile && file_exists($overrideCssFile)) {
+        \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTypoScriptSetup(
+            'page.includeCSS.ewsTemplateOverride = EXT:ews_template_hub/Resources/Public/Library/' . $activeTemplate . '/Css/override.css'
+        );
+    }
 })();

@@ -2702,4 +2702,107 @@
         border: 1px solid var(--ews-color-border);
         break-inside: avoid;
     }
+
+    .ews-grid__row {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Grid Layout
+   -------------------------------------------------------------------------- */
+.ews-grid {
+    width: 100%;
+}
+
+.ews-grid__title {
+    font-family: var(--ews-font-heading, inherit);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--ews-color-text);
+    margin: 0 0 1.5rem;
+}
+
+.ews-grid__row {
+    display: grid;
+    gap: var(--ews-grid-gap, 1.5rem);
+}
+
+/* Column counts */
+.ews-grid--cols-1 .ews-grid__row { grid-template-columns: 1fr; }
+.ews-grid--cols-2 .ews-grid__row { grid-template-columns: repeat(2, 1fr); }
+.ews-grid--cols-3 .ews-grid__row { grid-template-columns: repeat(3, 1fr); }
+.ews-grid--cols-4 .ews-grid__row { grid-template-columns: repeat(4, 1fr); }
+
+/* Gap variants */
+.ews-grid--gap-none  { --ews-grid-gap: 0; }
+.ews-grid--gap-small { --ews-grid-gap: 0.75rem; }
+.ews-grid--gap-normal { --ews-grid-gap: 1.5rem; }
+.ews-grid--gap-large { --ews-grid-gap: 3rem; }
+
+/* Column */
+.ews-grid__col {
+    min-width: 0;
+}
+
+.ews-grid__image {
+    margin-bottom: 1rem;
+    border-radius: var(--ews-radius, 0.5rem);
+    overflow: hidden;
+}
+
+.ews-grid__img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.ews-grid__col-title {
+    font-family: var(--ews-font-heading, inherit);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ews-color-text);
+    margin: 0 0 0.5rem;
+}
+
+.ews-grid__content {
+    color: var(--ews-color-text-light);
+    line-height: 1.7;
+}
+
+.ews-grid__content p:last-child {
+    margin-bottom: 0;
+}
+
+.ews-grid__link {
+    margin-top: 1rem;
+}
+
+.ews-grid__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--ews-primary, var(--ews-color-primary));
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.ews-grid__btn:hover {
+    color: var(--ews-primary-dark, var(--ews-color-primary-dark));
+}
+
+/* Responsive: stack on tablet for 3+ cols, stack all on mobile */
+@media (max-width: 991px) {
+    .ews-grid--cols-3 .ews-grid__row,
+    .ews-grid--cols-4 .ews-grid__row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 639px) {
+    .ews-grid__row {
+        grid-template-columns: 1fr !important;
+    }
 }

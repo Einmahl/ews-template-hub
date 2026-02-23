@@ -35,7 +35,7 @@
             font-size: 3rem;
         }
         .ewsth-body { padding: 1.25rem; }
-        .ewsth-title { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0; display: flex; align-items: center; gap: 0.5rem; }
+        .ewsth-title { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.5rem 0; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
         .ewsth-badge {
             font-size: 0.65rem;
             font-weight: 600;
@@ -58,6 +58,12 @@
             padding: 2px 8px;
             border-radius: 20px;
         }
+        .ewsth-actions {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
         .ewsth-upload {
             margin-top: 2rem;
             padding: 1.5rem;
@@ -68,11 +74,38 @@
         }
         .ewsth-upload h3 { font-size: 1rem; margin: 0 0 0.75rem 0; }
         .ewsth-upload-form { display: flex; gap: 0.75rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+        /* Delete confirmation */
+        .ewsth-confirm-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 9998;
+        }
+        .ewsth-confirm-overlay.ewsth-visible { display: block; }
+        .ewsth-confirm {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            width: 400px;
+            max-width: 90vw;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            z-index: 9999;
+            text-align: center;
+        }
+        .ewsth-confirm.ewsth-visible { display: block; }
+        .ewsth-confirm h4 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+        .ewsth-confirm p { color: #6c757d; font-size: 0.875rem; margin: 0 0 1.5rem; }
+        .ewsth-confirm-actions { display: flex; gap: 0.75rem; justify-content: center; }
     </style>
 
     <div class="ewsth-header">
         <h1>Template Hub</h1>
-        <p>Templates durchsuchen, aktivieren oder neue per ZIP hochladen.</p>
+        <p>Templates durchsuchen, aktivieren, aktualisieren oder neue per ZIP hochladen.</p>
     </div>
 
     <f:flashMessages />
@@ -88,7 +121,7 @@
                                     <img src="{f:uri.resource(path: '{template.preview}', extensionName: 'EwsTemplateHub')}" alt="{template.name}" />
                                 </f:then>
                                 <f:else>
-                                    <span class="ewsth-preview-placeholder">&#9776;</span>
+                                    <img src="{f:uri.resource(path: 'Images/default-preview.svg', extensionName: 'EwsTemplateHub')}" alt="Kein Vorschaubild" />
                                 </f:else>
                             </f:if>
                         </div>
@@ -117,18 +150,27 @@
 
                             <p class="ewsth-meta">v{template.version} &middot; {template.author}</p>
 
-                            <f:if condition="{template.active}">
-                                <f:then>
-                                    <button class="btn btn-sm btn-success" disabled="disabled">
-                                        &#10003; Aktives Template
-                                    </button>
-                                </f:then>
-                                <f:else>
-                                    <f:link.action action="activate" arguments="{templateKey: template.key}" class="btn btn-sm btn-default">
-                                        Aktivieren
-                                    </f:link.action>
-                                </f:else>
-                            </f:if>
+                            <div class="ewsth-actions">
+                                <f:if condition="{template.active}">
+                                    <f:then>
+                                        <button class="btn btn-sm btn-success" disabled="disabled">
+                                            &#10003; Aktives Template
+                                        </button>
+                                        <f:link.action action="settings" class="btn btn-sm btn-default">
+                                            &#9881; Einstellungen
+                                        </f:link.action>
+                                    </f:then>
+                                    <f:else>
+                                        <f:link.action action="activate" arguments="{templateKey: template.key}" class="btn btn-sm btn-default">
+                                            Aktivieren
+                                        </f:link.action>
+                                        <button type="button" class="btn btn-sm btn-danger"
+                                                onclick="ewsthConfirmDelete('{template.key}', '{template.name}')">
+                                            L&ouml;schen
+                                        </button>
+                                    </f:else>
+                                </f:if>
+                            </div>
                         </div>
                     </div>
                 </f:for>
@@ -142,9 +184,10 @@
     </f:if>
 
     <div class="ewsth-upload">
-        <h3>Template hochladen</h3>
+        <h3>Template hochladen oder aktualisieren</h3>
         <p style="color: #6c757d; font-size: 0.875rem; margin-bottom: 1rem;">
             ZIP-Datei mit template.json, Fluid-Dateien und Assets hochladen.
+            Existierende Templates mit gleichem Key werden automatisch aktualisiert.
         </p>
         <f:form action="upload" method="post" enctype="multipart/form-data" objectName="zipFile">
             <div class="ewsth-upload-form">
@@ -155,6 +198,50 @@
             </div>
         </f:form>
     </div>
+
+    <!-- Delete confirmation dialog -->
+    <div id="ewsth-confirm-overlay" class="ewsth-confirm-overlay" onclick="ewsthCancelDelete()"></div>
+    <div id="ewsth-confirm-dialog" class="ewsth-confirm">
+        <h4>Template l&ouml;schen?</h4>
+        <p>
+            Das Template <strong id="ewsth-confirm-name"></strong> wird unwiderruflich gel&ouml;scht
+            (Fluid-Dateien, Assets und Konfiguration).
+        </p>
+        <div class="ewsth-confirm-actions">
+            <button type="button" class="btn btn-sm btn-default" onclick="ewsthCancelDelete()">Abbrechen</button>
+            <f:for each="{templates}" as="template">
+                <f:if condition="!{template.active}">
+                    <f:link.action action="delete" arguments="{templateKey: template.key}"
+                                   class="btn btn-sm btn-danger"
+                                   id="ewsth-delete-link-{template.key}"
+                                   style="display:none">
+                        Endg&uuml;ltig l&ouml;schen
+                    </f:link.action>
+                </f:if>
+            </f:for>
+        </div>
+    </div>
+
+    <script>
+        function ewsthConfirmDelete(key, name) {
+            document.getElementById('ewsth-confirm-overlay').classList.add('ewsth-visible');
+            document.getElementById('ewsth-confirm-dialog').classList.add('ewsth-visible');
+            document.getElementById('ewsth-confirm-name').textContent = name;
+            // Show only the matching delete link
+            document.querySelectorAll('[id^="ewsth-delete-link-"]').forEach(function(el) {
+                el.style.display = 'none';
+            });
+            var link = document.getElementById('ewsth-delete-link-' + key);
+            if (link) link.style.display = '';
+        }
+        function ewsthCancelDelete() {
+            document.getElementById('ewsth-confirm-overlay').classList.remove('ewsth-visible');
+            document.getElementById('ewsth-confirm-dialog').classList.remove('ewsth-visible');
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') ewsthCancelDelete();
+        });
+    </script>
 </f:section>
 
 </html>

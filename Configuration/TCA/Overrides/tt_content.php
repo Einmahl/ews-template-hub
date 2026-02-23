@@ -1310,3 +1310,101 @@ $GLOBALS['TCA']['tt_content']['types']['ewstemplates_newsletter'] = [
     ],
 ];
 
+// ---------------------------------------------------------------------------
+// Grid Layout
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.grid',
+        'value' => 'ewstemplates_grid',
+        'icon' => 'content-beside-text-img-centered-right',
+        'group' => 'ews',
+    ]
+);
+
+$gridColumns = [
+    'tx_ewstemplatehub_grid_items' => [
+        'label' => $ll . 'field.grid_items',
+        'config' => [
+            'type' => 'inline',
+            'foreign_table' => 'tx_ewstemplatehub_grid_column',
+            'foreign_field' => 'tt_content_uid',
+            'foreign_sortby' => 'sorting',
+            'maxitems' => 12,
+            'appearance' => [
+                'collapseAll' => true,
+                'expandSingle' => true,
+                'useSortable' => true,
+                'enabledControls' => [
+                    'dragdrop' => true,
+                    'new' => true,
+                    'delete' => true,
+                    'hide' => true,
+                    'info' => true,
+                ],
+                'showNewRecordLink' => true,
+                'newRecordLinkTitle' => $ll . 'field.grid_items.add',
+            ],
+        ],
+    ],
+    'tx_ewstemplatehub_grid_columns' => [
+        'label' => $ll . 'field.grid_columns',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                ['label' => $ll . 'field.grid_columns.1', 'value' => '1'],
+                ['label' => $ll . 'field.grid_columns.2', 'value' => '2'],
+                ['label' => $ll . 'field.grid_columns.3', 'value' => '3'],
+                ['label' => $ll . 'field.grid_columns.4', 'value' => '4'],
+            ],
+            'default' => '2',
+        ],
+    ],
+    'tx_ewstemplatehub_grid_gap' => [
+        'label' => $ll . 'field.grid_gap',
+        'config' => [
+            'type' => 'select',
+            'renderType' => 'selectSingle',
+            'items' => [
+                ['label' => $ll . 'field.grid_gap.none', 'value' => 'none'],
+                ['label' => $ll . 'field.grid_gap.small', 'value' => 'small'],
+                ['label' => $ll . 'field.grid_gap.normal', 'value' => 'normal'],
+                ['label' => $ll . 'field.grid_gap.large', 'value' => 'large'],
+            ],
+            'default' => 'normal',
+        ],
+    ],
+];
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', $gridColumns);
+
+$GLOBALS['TCA']['tt_content']['palettes']['ewsGridSettings'] = [
+    'label' => $ll . 'palette.grid_settings',
+    'showitem' => 'tx_ewstemplatehub_grid_columns, tx_ewstemplatehub_grid_gap',
+];
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_grid'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+            --palette--;;ewsGridSettings,
+            tx_ewstemplatehub_grid_items,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+

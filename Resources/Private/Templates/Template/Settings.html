@@ -1,0 +1,138 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Content">
+    <style>
+        .ewsth-settings-header { margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+        .ewsth-settings-header h1 { font-size: 1.5rem; margin: 0 0 0.25rem 0; }
+        .ewsth-settings-header p { color: #6c757d; margin: 0; font-size: 0.875rem; }
+        .ewsth-settings-actions { display: flex; gap: 0.5rem; }
+        .ewsth-section { margin-bottom: 2rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+        .ewsth-section-head { padding: 1rem 1.25rem; background: #f8f9fa; border-bottom: 1px solid #e2e8f0; font-weight: 600; font-size: 0.95rem; }
+        .ewsth-section-body { padding: 1.25rem; }
+        .ewsth-field { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+        .ewsth-field:last-child { margin-bottom: 0; }
+        .ewsth-field label { min-width: 160px; font-size: 0.8125rem; color: #374151; font-weight: 500; }
+        .ewsth-field input[type="color"] {
+            width: 36px; height: 36px; padding: 2px; border: 2px solid #e2e8f0;
+            border-radius: 8px; cursor: pointer; background: #fff;
+        }
+        .ewsth-field input[type="color"]:hover { border-color: #94a3b8; }
+        .ewsth-field input[type="text"],
+        .ewsth-field select {
+            width: 220px; padding: 0.375rem 0.625rem; border: 1px solid #d1d5db;
+            border-radius: 6px; font-size: 0.8125rem; font-family: inherit;
+        }
+        .ewsth-field input[type="text"]:focus,
+        .ewsth-field select:focus { border-color: #3b82f6; outline: none; box-shadow: 0 0 0 2px rgba(59,130,246,0.15); }
+        .ewsth-hex { width: 90px !important; font-family: monospace; font-size: 0.75rem !important; text-align: center; }
+        .ewsth-color-row { display: flex; align-items: center; gap: 0.5rem; }
+        .ewsth-info { font-size: 0.75rem; color: #9ca3af; margin-top: 0.25rem; }
+        .ewsth-foot { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    </style>
+
+    <div class="ewsth-settings-header">
+        <div>
+            <h1>Template-Einstellungen</h1>
+            <p>
+                CSS-Variablen f&uuml;r <strong>{template.name}</strong> &uuml;berschreiben.
+                Leere Felder verwenden die Template-Standardwerte.
+            </p>
+        </div>
+        <div class="ewsth-settings-actions">
+            <f:link.action action="list" class="btn btn-sm btn-default">&larr; Zur&uuml;ck</f:link.action>
+        </div>
+    </div>
+
+    <f:flashMessages />
+
+    <f:form action="saveSettings" method="post" objectName="settings">
+
+        <!-- Colors -->
+        <div class="ewsth-section">
+            <div class="ewsth-section-head">Farben</div>
+            <div class="ewsth-section-body">
+                <f:for each="{0: {key: 'primary', label: 'Prim&auml;rfarbe'}, 1: {key: 'primaryLight', label: 'Prim&auml;r Hell'}, 2: {key: 'primaryDark', label: 'Prim&auml;r Dunkel'}, 3: {key: 'accent', label: 'Akzentfarbe'}, 4: {key: 'accentHover', label: 'Akzent Hover'}, 5: {key: 'bodyBackground', label: 'Seiten-Hintergrund'}, 6: {key: 'cardBackground', label: 'Karten-Hintergrund'}, 7: {key: 'footerBackground', label: 'Footer-Hintergrund'}, 8: {key: 'textBody', label: 'Flie&szlig;text'}, 9: {key: 'textHeading', label: '&Uuml;berschriften'}, 10: {key: 'textMuted', label: 'Sekund&auml;rtext'}, 11: {key: 'textNav', label: 'Nav-Text'}, 12: {key: 'textFooter', label: 'Footer-Text'}, 13: {key: 'textFooterHeading', label: 'Footer-Titel'}}" as="color">
+                    <div class="ewsth-field">
+                        <label>{color.label}</label>
+                        <div class="ewsth-color-row">
+                            <input type="color"
+                                   value="{f:if(condition: '{settings.colors.{color.key}}', then: '{settings.colors.{color.key}}', else: '#ffffff')}"
+                                   onchange="this.nextElementSibling.value = this.value" />
+                            <input type="text"
+                                   name="tx_ewstemplatehub_ews_templatehub[{color.key}]"
+                                   value="{settings.colors.{color.key}}"
+                                   class="ewsth-hex"
+                                   placeholder="#000000"
+                                   onchange="if(this.value) this.previousElementSibling.value = this.value" />
+                        </div>
+                    </div>
+                </f:for>
+            </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="ewsth-section">
+            <div class="ewsth-section-head">Typografie</div>
+            <div class="ewsth-section-body">
+                <div class="ewsth-field">
+                    <label>Schriftart (Body)</label>
+                    <input type="text" name="tx_ewstemplatehub_ews_templatehub[fontFamily]"
+                           value="{settings.typography.fontFamily}"
+                           placeholder="'Inter', system-ui, sans-serif" />
+                </div>
+                <div class="ewsth-field">
+                    <label>Schriftart (&Uuml;berschriften)</label>
+                    <input type="text" name="tx_ewstemplatehub_ews_templatehub[headingFontFamily]"
+                           value="{settings.typography.headingFontFamily}"
+                           placeholder="'Inter', system-ui, sans-serif" />
+                </div>
+                <div class="ewsth-field">
+                    <label>Schriftgr&ouml;&szlig;e</label>
+                    <select name="tx_ewstemplatehub_ews_templatehub[baseFontSize]">
+                        <option value="">Standard</option>
+                        <option value="0.875rem" {f:if(condition: '{settings.typography.baseFontSize} == \'0.875rem\'', then: 'selected')}>Klein (0.875rem)</option>
+                        <option value="1rem" {f:if(condition: '{settings.typography.baseFontSize} == \'1rem\'', then: 'selected')}>Normal (1rem)</option>
+                        <option value="1.125rem" {f:if(condition: '{settings.typography.baseFontSize} == \'1.125rem\'', then: 'selected')}>Gro&szlig; (1.125rem)</option>
+                    </select>
+                </div>
+                <div class="ewsth-field">
+                    <label>Zeilenh&ouml;he</label>
+                    <select name="tx_ewstemplatehub_ews_templatehub[lineHeight]">
+                        <option value="">Standard</option>
+                        <option value="1.4" {f:if(condition: '{settings.typography.lineHeight} == \'1.4\'', then: 'selected')}>Eng (1.4)</option>
+                        <option value="1.6" {f:if(condition: '{settings.typography.lineHeight} == \'1.6\'', then: 'selected')}>Normal (1.6)</option>
+                        <option value="1.8" {f:if(condition: '{settings.typography.lineHeight} == \'1.8\'', then: 'selected')}>Weit (1.8)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logo -->
+        <div class="ewsth-section">
+            <div class="ewsth-section-head">Logo</div>
+            <div class="ewsth-section-body">
+                <div class="ewsth-field">
+                    <label>Max. H&ouml;he</label>
+                    <input type="text" name="tx_ewstemplatehub_ews_templatehub[logoMaxHeight]"
+                           value="{settings.logo.logoMaxHeight}"
+                           placeholder="40px"
+                           style="width: 120px;" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="ewsth-foot">
+            <button type="submit" class="btn btn-primary btn-sm">Einstellungen speichern</button>
+            <f:link.action action="resetSettings" class="btn btn-sm btn-default">Zur&uuml;cksetzen</f:link.action>
+        </div>
+
+    </f:form>
+</f:section>
+
+</html>
