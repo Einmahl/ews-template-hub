@@ -70,6 +70,13 @@ final class TemplateService
 
         foreach ($this->getAvailableTemplates() as $template) {
             if ($template['key'] === $activeKey) {
+                // Enrich with colors/typography parsed from style.css if missing
+                if (empty($template['colors'])) {
+                    $template['colors'] = $this->parseColorsFromCss($activeKey);
+                }
+                if (empty($template['typography'])) {
+                    $template['typography'] = $this->parseTypographyFromCss($activeKey);
+                }
                 return $template;
             }
         }
@@ -203,12 +210,12 @@ final class TemplateService
             $this->copyDirectory($privateAssetsDir . 'Js', $publicDir . 'Js');
         }
 
-        // Determine base template for framework files
+        // Determine framework source for framework files
         $framework = $templateJson['framework'] ?? 'bootstrap5';
-        $baseTemplate = $framework === 'bootstrap5' ? 'bootstrap-business' : 'tailwind-starter';
-        $basePublicDir = $extPath . 'Resources/Public/Library/' . $baseTemplate . '/';
+        $frameworkDir = $framework === 'bootstrap5' ? 'bootstrap5' : 'tailwind';
+        $frameworkPublicDir = $extPath . 'Resources/Public/Frameworks/' . $frameworkDir . '/';
 
-        // Copy missing framework files from base template
+        // Copy missing framework files from Frameworks directory
         $requiredAssets = array_merge(
             $templateJson['assets']['css'] ?? [],
             $templateJson['assets']['js'] ?? []
@@ -216,20 +223,40 @@ final class TemplateService
 
         foreach ($requiredAssets as $asset) {
             $targetFile = $publicDir . $asset;
-            if (!file_exists($targetFile) && file_exists($basePublicDir . $asset)) {
+            if (!file_exists($targetFile) && file_exists($frameworkPublicDir . $asset)) {
                 $targetSubDir = dirname($targetFile);
                 if (!is_dir($targetSubDir)) {
                     GeneralUtility::mkdir_deep($targetSubDir);
                 }
-                copy($basePublicDir . $asset, $targetFile);
+                copy($frameworkPublicDir . $asset, $targetFile);
             }
         }
 
-        // Copy font files if they exist in the base template
-        $baseFontsDir = $basePublicDir . 'Css/fonts/';
+        // Auto-copy all framework files if template.json has no assets section
+        if (empty($templateJson['assets'])) {
+            if (is_dir($frameworkPublicDir . 'Css')) {
+                foreach (glob($frameworkPublicDir . 'Css/*.css') as $cssFile) {
+                    $target = $publicDir . 'Css/' . basename($cssFile);
+                    if (!file_exists($target)) {
+                        copy($cssFile, $target);
+                    }
+                }
+            }
+            if (is_dir($frameworkPublicDir . 'Js')) {
+                foreach (glob($frameworkPublicDir . 'Js/*.js') as $jsFile) {
+                    $target = $publicDir . 'Js/' . basename($jsFile);
+                    if (!file_exists($target)) {
+                        copy($jsFile, $target);
+                    }
+                }
+            }
+        }
+
+        // Copy font files if they exist in the framework
+        $frameworkFontsDir = $frameworkPublicDir . 'Css/fonts/';
         $targetFontsDir = $publicDir . 'Css/fonts/';
-        if (is_dir($baseFontsDir) && !is_dir($targetFontsDir)) {
-            $this->copyDirectory($baseFontsDir, $targetFontsDir);
+        if (is_dir($frameworkFontsDir) && !is_dir($targetFontsDir)) {
+            $this->copyDirectory($frameworkFontsDir, $targetFontsDir);
         }
 
         // Copy preview image if present in the ZIP's Assets/Images directory
@@ -445,6 +472,75 @@ final class TemplateService
     public function hasOverrideCss(string $templateKey): bool
     {
         return file_exists($this->getOverrideCssPath($templateKey));
+    }
+
+    /**
+     * Parse color CSS variables from a template's style.css.
+     */
+    private function parseColorsFromCss(string $templateKey): array
+    {
+        $cssVarMap = [
+            '--ews-primary' => 'primary',
+            '--ews-primary-light' => 'primaryLight',
+            '--ews-primary-dark' => 'primaryDark',
+            '--ews-accent' => 'accent',
+            '--ews-accent-hover' => 'accentHover',
+            '--ews-bg-body' => 'bodyBackground',
+            '--ews-bg-card' => 'cardBackground',
+            '--ews-bg-footer' => 'footerBackground',
+            '--ews-text-body' => 'textBody',
+            '--ews-text-heading' => 'textHeading',
+            '--ews-text-muted' => 'textMuted',
+            '--ews-text-nav' => 'textNav',
+            '--ews-text-footer' => 'textFooter',
+            '--ews-text-footer-heading' => 'textFooterHeading',
+        ];
+
+        return $this->parseCssVariables($templateKey, $cssVarMap);
+    }
+
+    /**
+     * Parse typography CSS variables from a template's style.css.
+     */
+    private function parseTypographyFromCss(string $templateKey): array
+    {
+        $cssVarMap = [
+            '--ews-font-family' => 'fontFamily',
+            '--ews-font-heading' => 'headingFontFamily',
+            '--ews-font-size-base' => 'baseFontSize',
+            '--ews-line-height' => 'lineHeight',
+        ];
+
+        return $this->parseCssVariables($templateKey, $cssVarMap);
+    }
+
+    /**
+     * Parse specific CSS custom properties from a template's style.css.
+     *
+     * @param array<string, string> $cssVarMap Maps CSS variable names to JSON keys
+     * @return array<string, string>
+     */
+    private function parseCssVariables(string $templateKey, array $cssVarMap): array
+    {
+        $styleCssPath = GeneralUtility::getFileAbsFileName(
+            'EXT:ews_template_hub/Resources/Public/Library/' . $templateKey . '/Css/style.css'
+        );
+
+        if (!$styleCssPath || !file_exists($styleCssPath)) {
+            return [];
+        }
+
+        $css = file_get_contents($styleCssPath);
+        $result = [];
+
+        foreach ($cssVarMap as $cssVar => $jsonKey) {
+            // Match: --ews-variable: value;
+            if (preg_match('/' . preg_quote($cssVar, '/') . '\s*:\s*([^;]+);/', $css, $match)) {
+                $result[$jsonKey] = trim($match[1]);
+            }
+        }
+
+        return $result;
     }
 
     private function getTemplateSettingsPath(string $templateKey): string

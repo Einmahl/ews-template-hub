@@ -56,16 +56,16 @@
         <div class="ewsth-section">
             <div class="ewsth-section-head">Farben</div>
             <div class="ewsth-section-body">
-                <f:for each="{0: {key: 'primary', label: 'Primärfarbe'}, 1: {key: 'primaryLight', label: 'Primär Hell'}, 2: {key: 'primaryDark', label: 'Primär Dunkel'}, 3: {key: 'accent', label: 'Akzentfarbe'}, 4: {key: 'accentHover', label: 'Akzent Hover'}, 5: {key: 'bodyBackground', label: 'Seiten-Hintergrund'}, 6: {key: 'cardBackground', label: 'Karten-Hintergrund'}, 7: {key: 'footerBackground', label: 'Footer-Hintergrund'}, 8: {key: 'textBody', label: 'Fließtext'}, 9: {key: 'textHeading', label: 'Überschriften'}, 10: {key: 'textMuted', label: 'Sekundärtext'}, 11: {key: 'textNav', label: 'Nav-Text'}, 12: {key: 'textFooter', label: 'Footer-Text'}, 13: {key: 'textFooterHeading', label: 'Footer-Titel'}}" as="color">
+                <f:for each="{colorFields}" as="color">
                     <div class="ewsth-field">
                         <label>{color.label}</label>
                         <div class="ewsth-color-row">
                             <input type="color"
-                                   value="{settings.colors.{color.key}}"
+                                   value="{color.value}"
                                    data-ewsth-color-picker="true" />
                             <input type="text"
                                    name="tx_ewstemplatehub_ews_templatehub[{color.key}]"
-                                   value="{settings.colors.{color.key}}"
+                                   value="{color.value}"
                                    class="ewsth-hex" />
                         </div>
                     </div>

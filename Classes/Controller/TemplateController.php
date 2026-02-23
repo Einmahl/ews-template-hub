@@ -138,15 +138,44 @@ final class TemplateController extends ActionController
         $settings = $this->templateService->getTemplateSettings($activeTemplate['key']);
 
         // Merge template defaults so the form shows current effective values
-        $mergedSettings = $settings;
-        $mergedSettings['colors'] = array_merge(
+        $mergedColors = array_merge(
             $activeTemplate['colors'] ?? [],
             $settings['colors'] ?? [],
         );
-        $mergedSettings['typography'] = array_merge(
+        $mergedTypography = array_merge(
             $activeTemplate['typography'] ?? [],
             $settings['typography'] ?? [],
         );
+        $mergedSettings = $settings;
+        $mergedSettings['colors'] = $mergedColors;
+        $mergedSettings['typography'] = $mergedTypography;
+
+        // Pre-build color fields array with resolved values for Fluid
+        // (Fluid cannot resolve nested dynamic variables like {settings.colors.{color.key}})
+        $colorLabels = [
+            'primary' => 'Primärfarbe',
+            'primaryLight' => 'Primär Hell',
+            'primaryDark' => 'Primär Dunkel',
+            'accent' => 'Akzentfarbe',
+            'accentHover' => 'Akzent Hover',
+            'bodyBackground' => 'Seiten-Hintergrund',
+            'cardBackground' => 'Karten-Hintergrund',
+            'footerBackground' => 'Footer-Hintergrund',
+            'textBody' => 'Fließtext',
+            'textHeading' => 'Überschriften',
+            'textMuted' => 'Sekundärtext',
+            'textNav' => 'Nav-Text',
+            'textFooter' => 'Footer-Text',
+            'textFooterHeading' => 'Footer-Titel',
+        ];
+        $colorFields = [];
+        foreach ($colorLabels as $key => $label) {
+            $colorFields[] = [
+                'key' => $key,
+                'label' => $label,
+                'value' => $mergedColors[$key] ?? '',
+            ];
+        }
 
         GeneralUtility::makeInstance(PageRenderer::class)
             ->addJsFooterFile('EXT:ews_template_hub/Resources/Public/JavaScript/backend-module.js');
@@ -155,7 +184,7 @@ final class TemplateController extends ActionController
         $moduleTemplate->assignMultiple([
             'template' => $activeTemplate,
             'settings' => $mergedSettings,
-            'settingsJson' => json_encode($mergedSettings, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+            'colorFields' => $colorFields,
         ]);
 
         return $moduleTemplate->renderResponse('Template/Settings');
