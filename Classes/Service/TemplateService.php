@@ -202,12 +202,15 @@ final class TemplateService
         GeneralUtility::mkdir_deep($publicDir . 'Css');
         GeneralUtility::mkdir_deep($publicDir . 'Js');
 
-        // Copy custom CSS/JS from the ZIP's Assets directory
+        // Copy custom CSS/JS/Images from the ZIP's Assets directory
         if (is_dir($privateAssetsDir . 'Css')) {
             $this->copyDirectory($privateAssetsDir . 'Css', $publicDir . 'Css');
         }
         if (is_dir($privateAssetsDir . 'Js')) {
             $this->copyDirectory($privateAssetsDir . 'Js', $publicDir . 'Js');
+        }
+        if (is_dir($privateAssetsDir . 'Images')) {
+            $this->copyDirectory($privateAssetsDir . 'Images', $publicDir . 'Images');
         }
 
         // Determine framework source for framework files
