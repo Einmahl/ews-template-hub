@@ -165,7 +165,8 @@
                                             Aktivieren
                                         </f:link.action>
                                         <button type="button" class="btn btn-sm btn-danger"
-                                                onclick="ewsthConfirmDelete('{template.key}', '{template.name}')">
+                                                data-ewsth-delete-key="{template.key}"
+                                                data-ewsth-delete-name="{template.name}">
                                             L&ouml;schen
                                         </button>
                                     </f:else>
@@ -200,7 +201,7 @@
     </div>
 
     <!-- Delete confirmation dialog -->
-    <div id="ewsth-confirm-overlay" class="ewsth-confirm-overlay" onclick="ewsthCancelDelete()"></div>
+    <div id="ewsth-confirm-overlay" class="ewsth-confirm-overlay"></div>
     <div id="ewsth-confirm-dialog" class="ewsth-confirm">
         <h4>Template l&ouml;schen?</h4>
         <p>
@@ -208,7 +209,7 @@
             (Fluid-Dateien, Assets und Konfiguration).
         </p>
         <div class="ewsth-confirm-actions">
-            <button type="button" class="btn btn-sm btn-default" onclick="ewsthCancelDelete()">Abbrechen</button>
+            <button type="button" class="btn btn-sm btn-default" id="ewsth-cancel-btn">Abbrechen</button>
             <f:for each="{templates}" as="template">
                 <f:if condition="!{template.active}">
                     <f:link.action action="delete" arguments="{templateKey: template.key}"
@@ -223,23 +224,38 @@
     </div>
 
     <script>
-        function ewsthConfirmDelete(key, name) {
-            document.getElementById('ewsth-confirm-overlay').classList.add('ewsth-visible');
-            document.getElementById('ewsth-confirm-dialog').classList.add('ewsth-visible');
-            document.getElementById('ewsth-confirm-name').textContent = name;
-            // Show only the matching delete link
-            document.querySelectorAll('[id^="ewsth-delete-link-"]').forEach(function(el) {
-                el.style.display = 'none';
+        document.addEventListener('DOMContentLoaded', function() {
+            var overlay = document.getElementById('ewsth-confirm-overlay');
+            var dialog = document.getElementById('ewsth-confirm-dialog');
+            var nameEl = document.getElementById('ewsth-confirm-name');
+
+            function showConfirm(key, name) {
+                overlay.classList.add('ewsth-visible');
+                dialog.classList.add('ewsth-visible');
+                nameEl.textContent = name;
+                document.querySelectorAll('[id^="ewsth-delete-link-"]').forEach(function(el) {
+                    el.style.display = 'none';
+                });
+                var link = document.getElementById('ewsth-delete-link-' + key);
+                if (link) link.style.display = '';
+            }
+
+            function hideConfirm() {
+                overlay.classList.remove('ewsth-visible');
+                dialog.classList.remove('ewsth-visible');
+            }
+
+            document.querySelectorAll('[data-ewsth-delete-key]').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    showConfirm(btn.getAttribute('data-ewsth-delete-key'), btn.getAttribute('data-ewsth-delete-name'));
+                });
             });
-            var link = document.getElementById('ewsth-delete-link-' + key);
-            if (link) link.style.display = '';
-        }
-        function ewsthCancelDelete() {
-            document.getElementById('ewsth-confirm-overlay').classList.remove('ewsth-visible');
-            document.getElementById('ewsth-confirm-dialog').classList.remove('ewsth-visible');
-        }
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') ewsthCancelDelete();
+
+            overlay.addEventListener('click', hideConfirm);
+            document.getElementById('ewsth-cancel-btn').addEventListener('click', hideConfirm);
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') hideConfirm();
+            });
         });
     </script>
 </f:section>
