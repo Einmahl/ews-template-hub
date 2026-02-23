@@ -4,3 +4,7 @@
 *.cache
 vendor/
 var/
+
+# User-uploaded templates (managed via TYPO3 backend, not git)
+Resources/Private/Library/*/
+Resources/Public/Library/*/
