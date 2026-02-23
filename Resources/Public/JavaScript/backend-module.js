@@ -49,6 +49,10 @@ document.addEventListener('DOMContentLoaded', function () {
         var colorInput = row.querySelector('input[type="color"]');
         var hexInput = row.querySelector('input[type="text"]');
         if (colorInput && hexInput) {
+            // Init: sync color picker from hex input value (Fluid fallback)
+            if (hexInput.value && /^#[0-9a-fA-F]{6}$/.test(hexInput.value)) {
+                colorInput.value = hexInput.value;
+            }
             colorInput.addEventListener('input', function () {
                 hexInput.value = colorInput.value;
             });
