@@ -72,4 +72,13 @@ defined('TYPO3') or die();
             'page.includeCSS.ewsTemplateOverride = EXT:ews_template_hub/Resources/Public/Library/' . $activeTemplate . '/Css/override.css'
         );
     }
+
+    // Include override TypoScript constants (nav style, footer layout)
+    $varPath = \TYPO3\CMS\Core\Core\Environment::getVarPath();
+    $overrideTsFile = $varPath . '/ews_template_hub/' . $activeTemplate . '_override.typoscript';
+    if (file_exists($overrideTsFile)) {
+        \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTypoScriptConstants(
+            (string)file_get_contents($overrideTsFile)
+        );
+    }
 })();

@@ -175,8 +175,17 @@ final class TemplateController extends ActionController
                 'baseFontSize' => $formData['baseFontSize'] ?? '',
                 'lineHeight' => $formData['lineHeight'] ?? '',
             ],
+            'layout' => [
+                'navigationStyle' => $formData['navigationStyle'] ?? '',
+                'footerLayout' => $formData['footerLayout'] ?? '',
+                'containerMax' => $formData['containerMax'] ?? '',
+                'sectionPadding' => $formData['sectionPadding'] ?? '',
+                'borderRadius' => $formData['borderRadius'] ?? '',
+                'borderRadiusLg' => $formData['borderRadiusLg'] ?? '',
+            ],
             'logo' => [
                 'logoMaxHeight' => $formData['logoMaxHeight'] ?? '',
+                'navHeight' => $formData['navHeight'] ?? '',
             ],
         ];
 

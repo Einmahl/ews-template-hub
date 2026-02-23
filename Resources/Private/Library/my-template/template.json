@@ -1,0 +1,36 @@
+{
+    "key": "my-template",
+    "name": "Mein Template",
+    "description": "Ein individuelles Template erstellt mit dem EWS Template Designer.",
+    "version": "1.0.0",
+    "author": "",
+    "framework": "bootstrap5",
+    "preview": "Library/my-template/preview.svg",
+    "tags": [
+        "bootstrap",
+        "responsive",
+        "custom"
+    ],
+    "features": [
+        "dynamic-navigation",
+        "breadcrumbs",
+        "4-backend-layouts",
+        "content-element-styling",
+        "responsive",
+        "gdpr-compliant",
+        "accessibility",
+        "nav-standard",
+        "footer-twocolumn"
+    ],
+    "assets": {
+        "css": [
+            "Css/bootstrap.min.css",
+            "Css/bootstrap-icons.min.css",
+            "Css/style.css",
+            "Css/content-elements.css"
+        ],
+        "js": [
+            "Js/bootstrap.bundle.min.js"
+        ]
+    }
+}

@@ -1,0 +1,98 @@
+mod.web_layout.BackendLayouts {
+    default {
+        title = Standard
+        icon = EXT:ews_template_hub/Resources/Public/Icons/BackendLayouts/default.svg
+        config {
+            backend_layout {
+                colCount = 1
+                rowCount = 1
+                rows {
+                    1 {
+                        columns {
+                            1 {
+                                name = Inhalt
+                                colPos = 0
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    two_column {
+        title = Zwei Spalten
+        icon = EXT:ews_template_hub/Resources/Public/Icons/BackendLayouts/two_column.svg
+        config {
+            backend_layout {
+                colCount = 2
+                rowCount = 1
+                rows {
+                    1 {
+                        columns {
+                            1 {
+                                name = Links
+                                colPos = 0
+                            }
+                            2 {
+                                name = Rechts
+                                colPos = 1
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    sidebar_left {
+        title = Sidebar Links
+        icon = EXT:ews_template_hub/Resources/Public/Icons/BackendLayouts/sidebar_left.svg
+        config {
+            backend_layout {
+                colCount = 2
+                rowCount = 1
+                rows {
+                    1 {
+                        columns {
+                            1 {
+                                name = Sidebar
+                                colPos = 2
+                                colspan = 4
+                            }
+                            2 {
+                                name = Inhalt
+                                colPos = 0
+                                colspan = 8
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    sidebar_right {
+        title = Sidebar Rechts
+        icon = EXT:ews_template_hub/Resources/Public/Icons/BackendLayouts/sidebar_right.svg
+        config {
+            backend_layout {
+                colCount = 2
+                rowCount = 1
+                rows {
+                    1 {
+                        columns {
+                            1 {
+                                name = Inhalt
+                                colPos = 0
+                                colspan = 8
+                            }
+                            2 {
+                                name = Sidebar
+                                colPos = 1
+                                colspan = 4
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

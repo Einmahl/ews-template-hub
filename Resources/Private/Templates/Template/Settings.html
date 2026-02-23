@@ -112,6 +112,68 @@
             </div>
         </div>
 
+        <!-- Layout -->
+        <div class="ewsth-section">
+            <div class="ewsth-section-head">Layout</div>
+            <div class="ewsth-section-body">
+                <div class="ewsth-field">
+                    <label>Navigations-Stil</label>
+                    <select name="tx_ewstemplatehub_ews_templatehub[navigationStyle]">
+                        <option value="">Standard (aus Template)</option>
+                        <option value="Standard" {f:if(condition: '{settings.layout.navigationStyle} == \'Standard\'', then: 'selected')}>Standard</option>
+                        <option value="Centered" {f:if(condition: '{settings.layout.navigationStyle} == \'Centered\'', then: 'selected')}>Zentriert</option>
+                        <option value="Transparent" {f:if(condition: '{settings.layout.navigationStyle} == \'Transparent\'', then: 'selected')}>Transparent</option>
+                        <option value="Sticky" {f:if(condition: '{settings.layout.navigationStyle} == \'Sticky\'', then: 'selected')}>Sticky</option>
+                        <option value="Hamburger" {f:if(condition: '{settings.layout.navigationStyle} == \'Hamburger\'', then: 'selected')}>Hamburger</option>
+                    </select>
+                </div>
+                <div class="ewsth-field">
+                    <label>Footer-Layout</label>
+                    <select name="tx_ewstemplatehub_ews_templatehub[footerLayout]">
+                        <option value="">Standard (aus Template)</option>
+                        <option value="ThreeColumn" {f:if(condition: '{settings.layout.footerLayout} == \'ThreeColumn\'', then: 'selected')}>Drei Spalten</option>
+                        <option value="TwoColumn" {f:if(condition: '{settings.layout.footerLayout} == \'TwoColumn\'', then: 'selected')}>Zwei Spalten</option>
+                        <option value="Minimal" {f:if(condition: '{settings.layout.footerLayout} == \'Minimal\'', then: 'selected')}>Minimal</option>
+                        <option value="Centered" {f:if(condition: '{settings.layout.footerLayout} == \'Centered\'', then: 'selected')}>Zentriert</option>
+                    </select>
+                </div>
+                <div class="ewsth-field">
+                    <label>Container-Breite</label>
+                    <input type="text" name="tx_ewstemplatehub_ews_templatehub[containerMax]"
+                           value="{settings.layout.containerMax}"
+                           placeholder="1200px"
+                           style="width: 120px;" />
+                </div>
+                <div class="ewsth-field">
+                    <label>Section-Abstand</label>
+                    <input type="text" name="tx_ewstemplatehub_ews_templatehub[sectionPadding]"
+                           value="{settings.layout.sectionPadding}"
+                           placeholder="3rem"
+                           style="width: 120px;" />
+                </div>
+                <div class="ewsth-field">
+                    <label>Eckenradius</label>
+                    <select name="tx_ewstemplatehub_ews_templatehub[borderRadius]">
+                        <option value="">Standard</option>
+                        <option value="0" {f:if(condition: '{settings.layout.borderRadius} == \'0\'', then: 'selected')}>Keine (0)</option>
+                        <option value="0.25rem" {f:if(condition: '{settings.layout.borderRadius} == \'0.25rem\'', then: 'selected')}>Klein (0.25rem)</option>
+                        <option value="0.5rem" {f:if(condition: '{settings.layout.borderRadius} == \'0.5rem\'', then: 'selected')}>Mittel (0.5rem)</option>
+                        <option value="1rem" {f:if(condition: '{settings.layout.borderRadius} == \'1rem\'', then: 'selected')}>Gro&szlig; (1rem)</option>
+                    </select>
+                </div>
+                <div class="ewsth-field">
+                    <label>Eckenradius gro&szlig;</label>
+                    <select name="tx_ewstemplatehub_ews_templatehub[borderRadiusLg]">
+                        <option value="">Standard</option>
+                        <option value="0" {f:if(condition: '{settings.layout.borderRadiusLg} == \'0\'', then: 'selected')}>Keine (0)</option>
+                        <option value="0.375rem" {f:if(condition: '{settings.layout.borderRadiusLg} == \'0.375rem\'', then: 'selected')}>Klein (0.375rem)</option>
+                        <option value="0.75rem" {f:if(condition: '{settings.layout.borderRadiusLg} == \'0.75rem\'', then: 'selected')}>Mittel (0.75rem)</option>
+                        <option value="1.5rem" {f:if(condition: '{settings.layout.borderRadiusLg} == \'1.5rem\'', then: 'selected')}>Gro&szlig; (1.5rem)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
         <!-- Logo -->
         <div class="ewsth-section">
             <div class="ewsth-section-head">Logo</div>
@@ -121,6 +183,13 @@
                     <input type="text" name="tx_ewstemplatehub_ews_templatehub[logoMaxHeight]"
                            value="{settings.logo.logoMaxHeight}"
                            placeholder="40px"
+                           style="width: 120px;" />
+                </div>
+                <div class="ewsth-field">
+                    <label>Nav-H&ouml;he</label>
+                    <input type="text" name="tx_ewstemplatehub_ews_templatehub[navHeight]"
+                           value="{settings.logo.navHeight}"
+                           placeholder="64px"
                            style="width: 120px;" />
                 </div>
             </div>

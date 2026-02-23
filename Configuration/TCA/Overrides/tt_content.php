@@ -78,7 +78,7 @@ ExtensionManagementUtility::addTcaSelectItem(
     [
         'label' => $ll . 'ctype.accordion',
         'value' => 'ewstemplates_accordion',
-        'icon' => 'content-accordion',
+        'icon' => 'content-text',
         'group' => 'ews',
     ]
 );
@@ -142,7 +142,7 @@ ExtensionManagementUtility::addTcaSelectItem(
     [
         'label' => $ll . 'ctype.tabs',
         'value' => 'ewstemplates_tabs',
-        'icon' => 'content-tab',
+        'icon' => 'content-header',
         'group' => 'ews',
     ]
 );
@@ -206,7 +206,7 @@ ExtensionManagementUtility::addTcaSelectItem(
     [
         'label' => $ll . 'ctype.hero',
         'value' => 'ewstemplates_hero',
-        'icon' => 'content-banner',
+        'icon' => 'content-textpic',
         'group' => 'ews',
     ]
 );
@@ -301,7 +301,7 @@ ExtensionManagementUtility::addTcaSelectItem(
     [
         'label' => $ll . 'ctype.cardgroup',
         'value' => 'ewstemplates_cardgroup',
-        'icon' => 'content-card-group',
+        'icon' => 'content-textpic',
         'group' => 'ews',
     ]
 );
@@ -918,7 +918,7 @@ ExtensionManagementUtility::addTcaSelectItem(
     [
         'label' => $ll . 'ctype.team',
         'value' => 'ewstemplates_team',
-        'icon' => 'content-card-group',
+        'icon' => 'content-textpic',
         'group' => 'ews',
     ]
 );

@@ -9,7 +9,6 @@ tt_content.ewstemplates_carousel {
         10 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
         10 {
             table = tx_ewstemplatehub_carousel_item
-            pidInList = this
             where.dataWrap = tt_content_uid={field:uid}
             orderBy = sorting
             as = items
