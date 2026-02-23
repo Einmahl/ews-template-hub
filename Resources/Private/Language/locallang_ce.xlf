@@ -552,6 +552,9 @@
             <trans-unit id="grid.link_default" resname="grid.link_default">
                 <source>Read More</source>
             </trans-unit>
+            <trans-unit id="ctype.democontent" resname="ctype.democontent">
+                <source>Demo Content / Style Guide</source>
+            </trans-unit>
 
             <!-- Frontend labels -->
             <trans-unit id="hero.cta_default" resname="hero.cta_default">

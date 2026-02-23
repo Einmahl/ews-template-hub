@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Tabs
+   ========================================================================== */
+.ews-tabs {
+    width: 100%;
+}
+
+.ews-tabs__title {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.ews-tabs__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 2px solid var(--ews-color-border);
+    margin-bottom: 0;
+}
+
+.ews-tabs__tab {
+    padding: 0.75rem 1.25rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--ews-color-text-light);
+    transition: color var(--ews-transition-speed) var(--ews-transition-ease),
+                border-color var(--ews-transition-speed) var(--ews-transition-ease);
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.ews-tabs__tab:hover,
+.ews-tabs__tab:focus-visible {
+    color: var(--ews-color-primary);
+}
+
+.ews-tabs__tab:focus-visible {
+    outline: 2px solid var(--ews-color-primary);
+    outline-offset: -2px;
+    border-radius: 2px 2px 0 0;
+}
+
+.ews-tabs__tab--active {
+    color: var(--ews-color-primary);
+    border-bottom-color: var(--ews-color-primary);
+    font-weight: 600;
+}
+
+.ews-tabs__panels {
+    padding-top: 1.5rem;
+}
+
+.ews-tabs__content {
+    min-height: 2rem;
+}
+
+/* Tab transitions */
+.ews-tabs__transition-enter {
+    transition: opacity var(--ews-transition-speed) var(--ews-transition-ease);
+}
+
+.ews-tabs__transition-enter-start {
+    opacity: 0;
+}
+
+.ews-tabs__transition-enter-end {
+    opacity: 1;
+}

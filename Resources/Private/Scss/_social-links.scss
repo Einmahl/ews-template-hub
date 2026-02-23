@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Social Links
+   ========================================================================== */
+.ews-social {
+    width: 100%;
+}
+
+.ews-social__title {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.ews-social__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ews-social__item {
+    display: flex;
+}
+
+.ews-social__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1rem;
+    border-radius: var(--ews-radius);
+    text-decoration: none;
+    color: var(--ews-color-text);
+    background-color: var(--ews-color-bg-light);
+    transition: background-color var(--ews-transition-speed) var(--ews-transition-ease),
+                color var(--ews-transition-speed) var(--ews-transition-ease),
+                transform var(--ews-transition-speed) var(--ews-transition-ease);
+    font-size: 0.9375rem;
+    font-weight: 500;
+}
+
+.ews-social__link:hover {
+    transform: translateY(-2px);
+}
+
+.ews-social__link:focus-visible {
+    outline: 2px solid var(--ews-color-primary);
+    outline-offset: 2px;
+}
+
+.ews-social__link--no-link {
+    cursor: default;
+}
+
+.ews-social__link--no-link:hover {
+    transform: none;
+}
+
+/* Icon-only variant */
+.ews-social--icon-only .ews-social__link {
+    padding: 0.75rem;
+    border-radius: 50%;
+}
+
+/* Text-only variant: hide icon */
+.ews-social--text-only .ews-social__icon {
+    display: none;
+}
+
+.ews-social__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ews-social__icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.ews-social__text {
+    white-space: nowrap;
+}
+
+/* Platform-specific hover colors */
+.ews-social__item--facebook .ews-social__link:hover {
+    background-color: #1877f2;
+    color: #ffffff;
+}
+
+.ews-social__item--instagram .ews-social__link:hover {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #ffffff;
+}
+
+.ews-social__item--twitter .ews-social__link:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.ews-social__item--linkedin .ews-social__link:hover {
+    background-color: #0a66c2;
+    color: #ffffff;
+}
+
+.ews-social__item--youtube .ews-social__link:hover {
+    background-color: #ff0000;
+    color: #ffffff;
+}
+
+.ews-social__item--tiktok .ews-social__link:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.ews-social__item--github .ews-social__link:hover {
+    background-color: #24292f;
+    color: #ffffff;
+}
+
+.ews-social__item--xing .ews-social__link:hover {
+    background-color: #006567;
+    color: #ffffff;
+}
+
+.ews-social__item--email .ews-social__link:hover {
+    background-color: var(--ews-color-primary);
+    color: #ffffff;
+}
+
+.ews-social__item--website .ews-social__link:hover {
+    background-color: var(--ews-color-primary);
+    color: #ffffff;
+}

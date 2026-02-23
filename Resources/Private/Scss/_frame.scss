@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Frame / Wrapper
+   ========================================================================== */
+.ews-frame {
+    position: relative;
+    font-family: var(--ews-font-family);
+    line-height: var(--ews-line-height);
+    color: var(--ews-color-text);
+}
+
+/* Background variants */
+.ews-frame--bg-none {
+    background-color: transparent;
+}
+
+.ews-frame--bg-light {
+    background-color: var(--ews-color-bg-light);
+}
+
+.ews-frame--bg-dark {
+    background-color: var(--ews-color-bg-dark);
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-primary {
+    background-color: var(--ews-color-primary);
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-accent {
+    background-color: var(--ews-color-accent);
+    color: var(--ews-color-text-inverse);
+}
+
+/* Spacing */
+.ews-frame--spacing-none {
+    padding-top: var(--ews-spacing-none);
+    padding-bottom: var(--ews-spacing-none);
+}
+
+.ews-frame--spacing-small {
+    padding-top: var(--ews-spacing-small);
+    padding-bottom: var(--ews-spacing-small);
+}
+
+.ews-frame--spacing-medium {
+    padding-top: var(--ews-spacing-medium);
+    padding-bottom: var(--ews-spacing-medium);
+}
+
+.ews-frame--spacing-large {
+    padding-top: var(--ews-spacing-large);
+    padding-bottom: var(--ews-spacing-large);
+}
+
+/* Inner container */
+.ews-frame__inner--container {
+    max-width: var(--ews-container-max-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--ews-container-padding);
+    padding-right: var(--ews-container-padding);
+}
+
+.ews-frame__inner--full {
+    width: 100%;
+}

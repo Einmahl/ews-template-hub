@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Logo Cloud
+   ========================================================================== */
+.ews-logocloud {
+    width: 100%;
+}
+
+.ews-logocloud__title {
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.ews-logocloud__grid {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    justify-items: center;
+}
+
+.ews-logocloud--cols-2 .ews-logocloud__grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.ews-logocloud--cols-3 .ews-logocloud__grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.ews-logocloud--cols-4 .ews-logocloud__grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+    .ews-logocloud--cols-3 .ews-logocloud__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ews-logocloud--cols-4 .ews-logocloud__grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .ews-logocloud--cols-4 .ews-logocloud__grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.ews-logocloud__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.ews-logocloud__link,
+.ews-logocloud__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ews-logocloud__link {
+    text-decoration: none;
+}
+
+.ews-logocloud__img {
+    max-width: 100%;
+    max-height: 4rem;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.6;
+    transition: filter var(--ews-transition-speed) var(--ews-transition-ease),
+                opacity var(--ews-transition-speed) var(--ews-transition-ease);
+}
+
+.ews-logocloud__item:hover .ews-logocloud__img {
+    filter: grayscale(0%);
+    opacity: 1;
+}

@@ -1,0 +1,378 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<div class="ews-demo">
+
+    <f:if condition="{data.header}">
+        <h1 class="ews-demo__page-title">{data.header}</h1>
+    </f:if>
+
+    <!-- ================================================================
+         1. Typografie
+         ================================================================ -->
+    <section class="ews-demo__section" id="demo-typografie">
+        <h2 class="ews-demo__section-title">Typografie</h2>
+        <p class="ews-demo__section-intro">
+            Die folgenden Uberschriften zeigen die Hierarchie Ihres Templates.
+            Jede Ebene sollte klar unterscheidbar sein, um eine gute Lesbarkeit zu gewaehrleisten.
+        </p>
+
+        <h1>Uberschrift Ebene 1 - Haupttitel der Seite</h1>
+        <h2>Uberschrift Ebene 2 - Abschnittstitel</h2>
+        <h3>Uberschrift Ebene 3 - Unterabschnitt</h3>
+        <h4>Uberschrift Ebene 4 - Detailbereich</h4>
+        <h5>Uberschrift Ebene 5 - Ergaenzende Information</h5>
+        <h6>Uberschrift Ebene 6 - Kleinste Uberschrift</h6>
+    </section>
+
+    <!-- ================================================================
+         2. Absaetze & Text
+         ================================================================ -->
+    <section class="ews-demo__section" id="demo-text">
+        <h2 class="ews-demo__section-title">Absaetze &amp; Textformatierung</h2>
+        <p class="ews-demo__section-intro">
+            Verschiedene Textauszeichnungen und Formatierungen fuer den Fliesstext.
+        </p>
+
+        <p>
+            Unser Unternehmen bietet massgeschneiderte Loesungen fuer kleine und mittelstaendische Betriebe.
+            Mit ueber 15 Jahren Erfahrung in der digitalen Transformation unterstuetzen wir Sie dabei,
+            Ihre Geschaeftsprozesse zu optimieren und neue Maerkte zu erschliessen.
+        </p>
+        <p>
+            <strong>Fettgedruckter Text</strong> hebt wichtige Begriffe hervor.
+            <em>Kursiver Text</em> wird haeufig fuer Fachbegriffe oder Zitate verwendet.
+            <u>Unterstrichener Text</u> sollte sparsam eingesetzt werden.
+            <s>Durchgestrichener Text</s> kennzeichnet veraltete Informationen.
+        </p>
+        <p>
+            Besuchen Sie unsere <a href="#">Kontaktseite</a> fuer weitere Informationen oder
+            lesen Sie unseren <a href="#" target="_blank">aktuellen Blogbeitrag</a> zum Thema Digitalisierung.
+        </p>
+        <p>
+            <small>Kleingedruckter Text fuer rechtliche Hinweise oder ergaenzende Bemerkungen.</small>
+        </p>
+        <p>
+            Besonders wichtige Passagen koennen <mark>hervorgehoben</mark> werden, um die Aufmerksamkeit
+            des Lesers gezielt zu lenken.
+        </p>
+        <p>
+            Technische Angaben wie H<sub>2</sub>O oder E = mc<sup>2</sup> lassen sich
+            mit Hoch- und Tiefstellungen darstellen.
+        </p>
+    </section>
+
+    <!-- ================================================================
+         3. Listen
+         ================================================================ -->
+    <section class="ews-demo__section" id="demo-listen">
+        <h2 class="ews-demo__section-title">Listen</h2>
+        <p class="ews-demo__section-intro">
+            Listen strukturieren Informationen uebersichtlich und erleichtern das Scannen von Inhalten.
+        </p>
+
+        <h3>Ungeordnete Liste</h3>
+        <ul>
+            <li>Webdesign und Entwicklung</li>
+            <li>Suchmaschinenoptimierung (SEO)</li>
+            <li>Content-Management-Systeme</li>
+            <li>E-Commerce-Loesungen</li>
+        </ul>
+
+        <h3>Geordnete Liste</h3>
+        <ol>
+            <li>Anforderungsanalyse und Beratung</li>
+            <li>Konzeption und Wireframing</li>
+            <li>Design und Entwicklung</li>
+            <li>Testing und Qualitaetssicherung</li>
+            <li>Launch und laufende Betreuung</li>
+        </ol>
+
+        <h3>Verschachtelte Liste</h3>
+        <ul>
+            <li>Frontend-Technologien
+                <ul>
+                    <li>HTML5 und CSS3</li>
+                    <li>JavaScript und TypeScript</li>
+                    <li>Vue.js und React</li>
+                </ul>
+            </li>
+            <li>Backend-Technologien
+                <ul>
+                    <li>PHP und TYPO3</li>
+                    <li>Node.js</li>
+                    <li>Datenbanken (MySQL, PostgreSQL)</li>
+                </ul>
+            </li>
+            <li>DevOps und Hosting
+                <ul>
+                    <li>Docker und Kubernetes</li>
+                    <li>CI/CD-Pipelines</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h3>Definitionsliste</h3>
+        <dl>
+            <dt>Responsive Design</dt>
+            <dd>Gestaltungsansatz, bei dem sich Webseiten automatisch an verschiedene Bildschirmgroessen anpassen.</dd>
+
+            <dt>Barrierefreiheit</dt>
+            <dd>Sicherstellung, dass digitale Angebote fuer alle Menschen zugaenglich und nutzbar sind.</dd>
+
+            <dt>Performance-Optimierung</dt>
+            <dd>Massnahmen zur Verbesserung der Ladezeit und Reaktionsfaehigkeit einer Website.</dd>
+        </dl>
+    </section>
+
+    <!-- ================================================================
+         4. Zitate
+         ================================================================ -->
+    <section class="ews-demo__section" id="demo-zitate">
+        <h2 class="ews-demo__section-title">Zitate</h2>
+        <p class="ews-demo__section-intro">
+            Blockzitate und Inline-Zitate fuer redaktionelle Inhalte.
+        </p>
+
+        <blockquote>
+            <p>
+                Gutes Design ist so wenig Design wie moeglich. Weniger Design ist mehr, denn es konzentriert
+                sich auf das Wesentliche. Zurueck zum Puren, zum Einfachen.
+            </p>
+            <footer>-- Dieter Rams, Industriedesigner</footer>
+        </blockquote>
+
+        <p>
+            Wie <q>der Nutzer im Mittelpunkt stehen</q> sollte, betonen fuehrende UX-Experten
+            seit Jahren immer wieder in ihren Publikationen.
+        </p>
+    </section>
+
+    <!-- ================================================================
+         5. Tabellen
+         ================================================================ -->
+    <section class="ews-demo__section" id="demo-tabellen">
+        <h2 class="ews-demo__section-title">Tabellen</h2>
+        <p class="ews-demo__section-intro">
+            Tabellarische Darstellung von strukturierten Daten mit Kopf- und Fusszeile.
+        </p>
+
+        <div class="ews-demo__table-wrapper">
+            <table class="ews-demo__table">
+                <thead>
+                    <tr>
+                        <th>Leistung</th>
+                        <th>Basis</th>
+                        <th>Professional</th>
+                        <th>Enterprise</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Webseiten</td>
+                        <td>Bis 5 Seiten</td>
+                        <td>Bis 20 Seiten</td>
+                        <td>Unbegrenzt</td>
+                    </tr>
+                    <tr>
+                        <td>Speicherplatz</td>
+                        <td>1 GB</td>
+                        <td>10 GB</td>
+                        <td>100 GB</td>
+                    </tr>
+                    <tr>
+                        <td>SSL-Zertifikat</td>
+                        <td>Inklusive</td>
+                        <td>Inklusive</td>
+                        <td>Inklusive</td>
+                    </tr>
+                    <tr>
+                        <td>Support</td>
+                        <td>E-Mail</td>
+                        <td>E-Mail &amp; Telefon</td>
+                        <td>24/7 Premium</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td>Monatlicher Preis</td>
+                        <td>29 EUR</td>
+                        <td>79 EUR</td>
+                        <td>199 EUR</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         6. Formulare
+         ================================================================ -->
+    <section class="ews-demo__section" id="demo-formulare">
+        <h2 class="ews-demo__section-title">Formulare</h2>
+        <p class="ews-demo__section-intro">
+            Standard-Formularelemente, wie sie in Kontakt- oder Anmeldeformularen vorkommen.
+        </p>
+
+        <form class="ews-demo__form" onsubmit="return false;">
+            <div class="ews-demo__form-group">
+                <label class="ews-demo__label" for="demo-name">Name</label>
+                <input class="ews-demo__input" type="text" id="demo-name" placeholder="Max Mustermann" />
+            </div>
+
+            <div class="ews-demo__form-group">
+                <label class="ews-demo__label" for="demo-email">E-Mail-Adresse</label>
+                <input class="ews-demo__input" type="email" id="demo-email" placeholder="max@beispiel.de" />
+            </div>
+
+            <div class="ews-demo__form-group">
+                <label class="ews-demo__label" for="demo-subject">Betreff</label>
+                <select class="ews-demo__select" id="demo-subject">
+                    <option value="">Bitte waehlen...</option>
+                    <option value="anfrage">Allgemeine Anfrage</option>
+                    <option value="angebot">Angebotsanfrage</option>
+                    <option value="support">Technischer Support</option>
+                    <option value="sonstiges">Sonstiges</option>
+                </select>
+            </div>
+
+            <div class="ews-demo__form-group">
+                <label class="ews-demo__label" for="demo-message">Nachricht</label>
+                <textarea class="ews-demo__textarea" id="demo-message" rows="4" placeholder="Ihre Nachricht..."></textarea>
+            </div>
+
+            <div class="ews-demo__form-group">
+                <label class="ews-demo__label" for="demo-range">Budget (in EUR)</label>
+                <input class="ews-demo__range" type="range" id="demo-range" min="1000" max="50000" value="10000" />
+            </div>
+
+            <div class="ews-demo__form-group">
+                <label class="ews-demo__checkbox-label">
+                    <input type="checkbox" class="ews-demo__checkbox" />
+                    Ich stimme der Verarbeitung meiner Daten gemaess der Datenschutzerklaerung zu.
+                </label>
+            </div>
+
+            <fieldset class="ews-demo__fieldset">
+                <legend class="ews-demo__legend">Bevorzugte Kontaktmethode</legend>
+                <label class="ews-demo__radio-label">
+                    <input type="radio" name="demo-contact" class="ews-demo__radio" value="email" checked="checked" />
+                    E-Mail
+                </label>
+                <label class="ews-demo__radio-label">
+                    <input type="radio" name="demo-contact" class="ews-demo__radio" value="phone" />
+                    Telefon
+                </label>
+                <label class="ews-demo__radio-label">
+                    <input type="radio" name="demo-contact" class="ews-demo__radio" value="video" />
+                    Videokonferenz
+                </label>
+            </fieldset>
+
+            <div class="ews-demo__form-group">
+                <button type="submit" class="ews-demo__button">Nachricht senden</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- ================================================================
+         7. Bilder & Medien
+         ================================================================ -->
+    <section class="ews-demo__section" id="demo-medien">
+        <h2 class="ews-demo__section-title">Bilder &amp; Medien</h2>
+        <p class="ews-demo__section-intro">
+            Abbildungen mit Bildunterschrift fuer redaktionelle Inhalte.
+        </p>
+
+        <figure class="ews-demo__figure">
+            <div class="ews-demo__figure-placeholder">
+                <span>Bildplatzhalter &ndash; 16:9</span>
+            </div>
+            <figcaption class="ews-demo__figcaption">
+                Abb. 1: Beispielbild mit Bildunterschrift. Hier kann eine ausfuehrliche Beschreibung
+                des Bildinhalts stehen.
+            </figcaption>
+        </figure>
+    </section>
+
+    <!-- ================================================================
+         8. Code
+         ================================================================ -->
+    <section class="ews-demo__section" id="demo-code">
+        <h2 class="ews-demo__section-title">Code</h2>
+        <p class="ews-demo__section-intro">
+            Darstellung von Quellcode und technischen Begriffen im Fliesstext.
+        </p>
+
+        <p>
+            Verwenden Sie die CSS-Variable <code>--ews-color-primary</code>, um die Primaerfarbe
+            Ihres Templates anzupassen. Fuer die Schriftart steht <code>--ews-font-family</code>
+            zur Verfuegung.
+        </p>
+
+        <pre><code>:root {
+    --ews-color-primary: #2563eb;
+    --ews-color-accent: #7c3aed;
+    --ews-font-family: 'Inter', sans-serif;
+    --ews-radius: 0.5rem;
+    --ews-container-max-width: 1200px;
+}</code></pre>
+    </section>
+
+    <!-- ================================================================
+         9. Trennlinien
+         ================================================================ -->
+    <section class="ews-demo__section" id="demo-trennlinien">
+        <h2 class="ews-demo__section-title">Trennlinien</h2>
+        <p class="ews-demo__section-intro">
+            Horizontale Trennlinien zur visuellen Gliederung von Inhalten.
+        </p>
+
+        <p>Standard-Trennlinie:</p>
+        <hr />
+
+        <p>Trennlinie mit Abstand darueber und darunter zur Abgrenzung thematischer Bloecke.</p>
+        <hr class="ews-demo__hr--thick" />
+
+        <p>Dezente, gepunktete Trennlinie:</p>
+        <hr class="ews-demo__hr--dotted" />
+    </section>
+
+    <!-- ================================================================
+         10. Alerts / Hinweise
+         ================================================================ -->
+    <section class="ews-demo__section" id="demo-alerts">
+        <h2 class="ews-demo__section-title">Alerts / Hinweise</h2>
+        <p class="ews-demo__section-intro">
+            Hinweisboxen fuer verschiedene Informationstypen.
+        </p>
+
+        <div class="ews-alert ews-alert--info">
+            <strong>Hinweis:</strong> Alle Farben und Abstande koennen ueber CSS-Variablen
+            individuell angepasst werden.
+        </div>
+
+        <div class="ews-alert ews-alert--success">
+            <strong>Erfolg:</strong> Ihre Einstellungen wurden erfolgreich gespeichert
+            und sind sofort aktiv.
+        </div>
+
+        <div class="ews-alert ews-alert--warning">
+            <strong>Achtung:</strong> Bitte sichern Sie Ihre Daten, bevor Sie Aenderungen
+            an der Template-Konfiguration vornehmen.
+        </div>
+
+        <div class="ews-alert ews-alert--error">
+            <strong>Fehler:</strong> Die Verbindung zum Server konnte nicht hergestellt werden.
+            Bitte versuchen Sie es spaeter erneut.
+        </div>
+    </section>
+
+</div>
+
+</f:section>
+</html>

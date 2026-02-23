@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Print styles
+   ========================================================================== */
+@media print {
+    .ews-accordion__panel {
+        display: block !important;
+        opacity: 1 !important;
+    }
+
+    .ews-tabs__panel {
+        display: block !important;
+        opacity: 1 !important;
+    }
+
+    .ews-hero {
+        min-height: auto !important;
+        color: var(--ews-color-text) !important;
+        background: none !important;
+    }
+
+    .ews-hero__overlay,
+    .ews-hero__bg-image {
+        display: none !important;
+    }
+
+    .ews-card {
+        box-shadow: none !important;
+        border: 1px solid var(--ews-color-border);
+        break-inside: avoid;
+    }
+
+    .ews-carousel__nav,
+    .ews-carousel__indicators {
+        display: none !important;
+    }
+
+    .ews-carousel__slide {
+        position: static !important;
+        display: block !important;
+        opacity: 1 !important;
+    }
+
+    .ews-testimonial__card {
+        box-shadow: none !important;
+        border: 1px solid var(--ews-color-border);
+        break-inside: avoid;
+    }
+
+    .ews-cta {
+        background: none !important;
+        color: var(--ews-color-text) !important;
+        border: 1px solid var(--ews-color-border);
+    }
+
+    .ews-quote {
+        break-inside: avoid;
+    }
+}

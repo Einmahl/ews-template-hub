@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Call to Action (CTA)
+   ========================================================================== */
+.ews-cta {
+    width: 100%;
+    text-align: center;
+    padding: 3rem 2rem;
+    border-radius: var(--ews-radius-lg);
+}
+
+/* Standard style */
+.ews-cta--standard {
+    background-color: var(--ews-color-primary);
+    color: var(--ews-color-text-inverse);
+}
+
+/* Highlight style - gradient */
+.ews-cta--highlight {
+    background: linear-gradient(135deg, var(--ews-color-primary), var(--ews-color-accent));
+    color: var(--ews-color-text-inverse);
+}
+
+/* Banner style */
+.ews-cta--banner {
+    background-color: var(--ews-color-bg-light);
+    color: var(--ews-color-text);
+    border: 2px solid var(--ews-color-border);
+}
+
+.ews-cta__content {
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ews-cta__heading {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+}
+
+.ews-cta__subheading {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 400;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+}
+
+.ews-cta__text {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+}
+
+.ews-cta__action {
+    margin-top: 1.5rem;
+}
+
+.ews-cta__button {
+    display: inline-block;
+    padding: 0.875rem 2.5rem;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    border-radius: var(--ews-radius);
+    text-decoration: none;
+    transition: transform var(--ews-transition-speed) var(--ews-transition-ease),
+                box-shadow var(--ews-transition-speed) var(--ews-transition-ease),
+                background-color var(--ews-transition-speed) var(--ews-transition-ease);
+}
+
+/* Standard + highlight button (white on color bg) */
+.ews-cta--standard .ews-cta__button,
+.ews-cta--highlight .ews-cta__button {
+    background-color: var(--ews-color-bg);
+    color: var(--ews-color-primary);
+}
+
+.ews-cta--standard .ews-cta__button:hover,
+.ews-cta--highlight .ews-cta__button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Banner button (primary on light bg) */
+.ews-cta--banner .ews-cta__button {
+    background-color: var(--ews-color-primary);
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-cta--banner .ews-cta__button:hover {
+    background-color: var(--ews-color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ews-cta__button:focus-visible {
+    outline: 2px solid var(--ews-color-bg);
+    outline-offset: 3px;
+}
+
+.ews-cta--banner .ews-cta__button:focus-visible {
+    outline-color: var(--ews-color-primary);
+}

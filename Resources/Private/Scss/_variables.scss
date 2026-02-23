@@ -1,0 +1,56 @@
+/* ==========================================================================
+   EWS Template Hub - Content Elements
+   Framework-agnostic styles using CSS custom properties (--ews-*)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties - Defaults (override via template or site config)
+   -------------------------------------------------------------------------- */
+:root {
+    /* Colors */
+    --ews-color-primary: #2563eb;
+    --ews-color-primary-dark: #1d4ed8;
+    --ews-color-accent: #7c3aed;
+    --ews-color-accent-dark: #6d28d9;
+    --ews-color-text: #1f2937;
+    --ews-color-text-light: #6b7280;
+    --ews-color-text-inverse: #ffffff;
+    --ews-color-bg: #ffffff;
+    --ews-color-bg-light: #f3f4f6;
+    --ews-color-bg-dark: #111827;
+    --ews-color-border: #e5e7eb;
+
+    /* Spacing */
+    --ews-spacing-none: 0;
+    --ews-spacing-small: 1.5rem;
+    --ews-spacing-medium: 3rem;
+    --ews-spacing-large: 5rem;
+
+    /* Container */
+    --ews-container-max-width: 1200px;
+    --ews-container-padding: 1rem;
+
+    /* Border radius */
+    --ews-radius: 0.5rem;
+    --ews-radius-lg: 0.75rem;
+
+    /* Transitions */
+    --ews-transition-speed: 200ms;
+    --ews-transition-ease: ease-in-out;
+
+    /* Typography */
+    --ews-font-family: inherit;
+    --ews-line-height: 1.6;
+
+    /* Hero */
+    --ews-hero-height-small: 40vh;
+    --ews-hero-height-medium: 60vh;
+    --ews-hero-height-large: 85vh;
+    --ews-hero-gradient-from: var(--ews-color-primary);
+    --ews-hero-gradient-to: var(--ews-color-accent);
+    --ews-hero-overlay-opacity: 0.5;
+
+    /* Cards */
+    --ews-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --ews-card-shadow-hover: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+}

@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Quote
+   ========================================================================== */
+.ews-quote {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Standard style */
+.ews-quote--standard {
+    padding-left: 1.5rem;
+    border-left: 4px solid var(--ews-color-primary);
+}
+
+/* Large style */
+.ews-quote--large {
+    text-align: center;
+    padding: 1rem 0;
+}
+
+/* Bordered style */
+.ews-quote--bordered {
+    padding: 2rem;
+    border: 2px solid var(--ews-color-border);
+    border-radius: var(--ews-radius-lg);
+}
+
+.ews-quote__blockquote {
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+/* Decorative quotation mark */
+.ews-quote__blockquote::before {
+    content: "\201C";
+    display: block;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--ews-color-primary);
+    opacity: 0.25;
+    font-family: Georgia, serif;
+}
+
+.ews-quote--large .ews-quote__blockquote::before {
+    font-size: 6rem;
+    margin-bottom: -1rem;
+}
+
+.ews-quote--bordered .ews-quote__blockquote::before {
+    position: absolute;
+    top: -0.5rem;
+    left: 0;
+}
+
+.ews-quote__text {
+    font-style: italic;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--ews-color-text);
+}
+
+.ews-quote--large .ews-quote__text {
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    line-height: 1.6;
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ews-quote--bordered .ews-quote__text {
+    padding-top: 2rem;
+}
+
+.ews-quote__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-top: 1.25rem;
+}
+
+.ews-quote--large .ews-quote__caption {
+    align-items: center;
+}
+
+.ews-quote__author {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    font-style: normal;
+}
+
+.ews-quote__author::before {
+    content: "\2014\00a0";
+}
+
+.ews-quote__source {
+    font-size: 0.8125rem;
+    color: var(--ews-color-text-light);
+    padding-left: 1.25rem;
+}
+
+.ews-quote--large .ews-quote__source {
+    padding-left: 0;
+}

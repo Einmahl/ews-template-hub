@@ -25,6 +25,7 @@
 @import 'EXT:ews_template_hub/Configuration/ContentElements/Contact.typoscript'
 @import 'EXT:ews_template_hub/Configuration/ContentElements/Newsletter.typoscript'
 @import 'EXT:ews_template_hub/Configuration/ContentElements/Grid.typoscript'
+@import 'EXT:ews_template_hub/Configuration/ContentElements/DemoContent.typoscript'
 
 # ---------------------------------------------------------------------------
 # Shared Content Element assets (CSS + JavaScript)

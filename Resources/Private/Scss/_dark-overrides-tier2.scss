@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Dark frame overrides for Tier-2 content elements
+   ========================================================================== */
+.ews-frame--bg-dark .ews-timeline__content {
+    background-color: #1f2937;
+}
+
+.ews-frame--bg-dark .ews-timeline__heading {
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-dark .ews-timeline__text {
+    color: #9ca3af;
+}
+
+.ews-frame--bg-dark .ews-timeline__track::before {
+    background-color: #374151;
+}
+
+.ews-frame--bg-dark .ews-timeline__marker {
+    border-color: var(--ews-color-bg-dark);
+}
+
+.ews-frame--bg-dark .ews-pricing__card {
+    background-color: #1f2937;
+    border-color: #374151;
+}
+
+.ews-frame--bg-dark .ews-pricing__header {
+    border-color: #374151;
+}
+
+.ews-frame--bg-dark .ews-pricing__plan-name {
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-dark .ews-pricing__features {
+    color: #9ca3af;
+}
+
+.ews-frame--bg-dark .ews-pricing__features li {
+    border-color: #374151;
+}
+
+.ews-frame--bg-dark .ews-pricing__button {
+    background-color: #374151;
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-dark .ews-team__card {
+    background-color: #1f2937;
+}
+
+.ews-frame--bg-dark .ews-team__name {
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-dark .ews-team__bio {
+    color: #9ca3af;
+}
+
+.ews-frame--bg-dark .ews-counter__label {
+    color: #9ca3af;
+}
+
+.ews-frame--bg-dark .ews-logocloud__img {
+    filter: grayscale(100%) brightness(2);
+}
+
+.ews-frame--bg-dark .ews-logocloud__item:hover .ews-logocloud__img {
+    filter: grayscale(0%) brightness(1);
+}
+
+.ews-frame--bg-dark .ews-texticon__subheading {
+    color: #9ca3af;
+}
+
+.ews-frame--bg-dark .ews-contact--card {
+    background-color: #1f2937;
+}
+
+.ews-frame--bg-dark .ews-contact--sidebar {
+    background-color: #1f2937;
+}
+
+.ews-frame--bg-dark .ews-contact__icon-label {
+    background-color: #374151;
+}
+
+.ews-frame--bg-dark .ews-contact__address-text {
+    color: #9ca3af;
+}
+
+.ews-frame--bg-dark .ews-newsletter--inline {
+    background-color: #1f2937;
+}
+
+.ews-frame--bg-dark .ews-newsletter__input {
+    background-color: #374151;
+    border-color: #4b5563;
+    color: var(--ews-color-text-inverse);
+}

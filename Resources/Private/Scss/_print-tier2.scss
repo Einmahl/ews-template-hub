@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Print styles for Tier-2 content elements
+   ========================================================================== */
+@media print {
+    .ews-timeline__track::before {
+        background-color: #ccc !important;
+    }
+
+    .ews-timeline__content {
+        box-shadow: none !important;
+        border: 1px solid var(--ews-color-border);
+        break-inside: avoid;
+    }
+
+    .ews-pricing__card {
+        break-inside: avoid;
+        box-shadow: none !important;
+    }
+
+    .ews-team__card {
+        box-shadow: none !important;
+        border: 1px solid var(--ews-color-border);
+        break-inside: avoid;
+    }
+
+    .ews-counter__item {
+        break-inside: avoid;
+    }
+
+    .ews-logocloud__img {
+        filter: none !important;
+        opacity: 1 !important;
+    }
+
+    .ews-contact--card {
+        box-shadow: none !important;
+        border: 1px solid var(--ews-color-border);
+    }
+
+    .ews-newsletter {
+        background: none !important;
+        color: var(--ews-color-text) !important;
+        border: 1px solid var(--ews-color-border);
+        break-inside: avoid;
+    }
+
+    .ews-grid__row {
+        grid-template-columns: 1fr !important;
+    }
+}

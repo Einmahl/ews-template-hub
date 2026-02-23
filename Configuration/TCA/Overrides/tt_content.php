@@ -1408,3 +1408,37 @@ $GLOBALS['TCA']['tt_content']['types']['ewstemplates_grid'] = [
     ],
 ];
 
+// ---------------------------------------------------------------------------
+// Demo Content / Style Guide
+// ---------------------------------------------------------------------------
+ExtensionManagementUtility::addTcaSelectItem(
+    'tt_content',
+    'CType',
+    [
+        'label' => $ll . 'ctype.democontent',
+        'value' => 'ewstemplates_democontent',
+        'icon' => 'content-text',
+        'group' => 'ews',
+    ]
+);
+
+$GLOBALS['TCA']['tt_content']['types']['ewstemplates_democontent'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,
+            header;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:header_formlabel,
+        --div--;' . $ll . 'tab.frame,
+            --palette--;;ewsFrame,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,
+            --palette--;;access,
+    ',
+    'columnsOverrides' => [
+        'header' => [
+            'config' => [
+                'required' => false,
+            ],
+        ],
+    ],
+];
+

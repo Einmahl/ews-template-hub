@@ -1,0 +1,168 @@
+/* ==========================================================================
+   Pricing Table
+   ========================================================================== */
+.ews-pricing {
+    width: 100%;
+}
+
+.ews-pricing__title {
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.ews-pricing__grid {
+    display: grid;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.ews-pricing--cols-2 .ews-pricing__grid {
+    grid-template-columns: repeat(1, 1fr);
+}
+
+.ews-pricing--cols-3 .ews-pricing__grid {
+    grid-template-columns: repeat(1, 1fr);
+}
+
+.ews-pricing--cols-4 .ews-pricing__grid {
+    grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 640px) {
+    .ews-pricing--cols-2 .ews-pricing__grid,
+    .ews-pricing--cols-3 .ews-pricing__grid,
+    .ews-pricing--cols-4 .ews-pricing__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .ews-pricing--cols-3 .ews-pricing__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ews-pricing--cols-4 .ews-pricing__grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.ews-pricing__card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: var(--ews-color-bg);
+    border: 2px solid var(--ews-color-border);
+    border-radius: var(--ews-radius-lg);
+    padding: 2rem;
+    transition: box-shadow var(--ews-transition-speed) var(--ews-transition-ease),
+                transform var(--ews-transition-speed) var(--ews-transition-ease);
+}
+
+.ews-pricing__card:hover {
+    box-shadow: var(--ews-card-shadow-hover);
+    transform: translateY(-2px);
+}
+
+.ews-pricing__card--featured {
+    border-color: var(--ews-color-primary);
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.15);
+}
+
+.ews-pricing__badge {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.25rem 1rem;
+    background-color: var(--ews-color-primary);
+    color: var(--ews-color-text-inverse);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: var(--ews-radius);
+    white-space: nowrap;
+}
+
+.ews-pricing__header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--ews-color-border);
+}
+
+.ews-pricing__plan-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.ews-pricing__price {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    color: var(--ews-color-primary);
+    line-height: 1.2;
+}
+
+.ews-pricing__features {
+    flex: 1;
+    font-size: 0.9375rem;
+    color: var(--ews-color-text-light);
+    margin-bottom: 1.5rem;
+}
+
+.ews-pricing__features ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.ews-pricing__features li {
+    padding: 0.375rem 0;
+    border-bottom: 1px solid var(--ews-color-bg-light);
+}
+
+.ews-pricing__features li:last-child {
+    border-bottom: none;
+}
+
+.ews-pricing__action {
+    margin-top: auto;
+    text-align: center;
+}
+
+.ews-pricing__button {
+    display: inline-block;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--ews-color-bg-light);
+    color: var(--ews-color-text);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    border-radius: var(--ews-radius);
+    text-decoration: none;
+    text-align: center;
+    transition: background-color var(--ews-transition-speed) var(--ews-transition-ease),
+                color var(--ews-transition-speed) var(--ews-transition-ease);
+}
+
+.ews-pricing__button:hover {
+    background-color: var(--ews-color-primary);
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-pricing__button:focus-visible {
+    outline: 2px solid var(--ews-color-primary);
+    outline-offset: 2px;
+}
+
+.ews-pricing__button--featured {
+    background-color: var(--ews-color-primary);
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-pricing__button--featured:hover {
+    background-color: var(--ews-color-primary-dark);
+}

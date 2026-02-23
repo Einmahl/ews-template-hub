@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Dark frame overrides for new content elements
+   ========================================================================== */
+.ews-frame--bg-dark .ews-testimonial__card {
+    background-color: #1f2937;
+}
+
+.ews-frame--bg-dark .ews-testimonial__name {
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-dark .ews-testimonial__quote-text {
+    color: #9ca3af;
+}
+
+.ews-frame--bg-dark .ews-testimonial__author {
+    border-color: #374151;
+}
+
+.ews-frame--bg-dark .ews-quote__text {
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-dark .ews-icon-group__icon {
+    background-color: #1f2937;
+}
+
+.ews-frame--bg-dark .ews-icon-group__heading {
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-dark .ews-icon-group__text {
+    color: #9ca3af;
+}
+
+.ews-frame--bg-dark .ews-social__link {
+    background-color: #1f2937;
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-dark .ews-carousel__nav {
+    background-color: rgba(31, 41, 55, 0.9);
+    color: var(--ews-color-text-inverse);
+}
+
+.ews-frame--bg-dark .ews-carousel__dot {
+    border-color: #4b5563;
+}
